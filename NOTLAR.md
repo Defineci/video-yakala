@@ -25,12 +25,13 @@ Yapamadıkları: YouTube, DRM (Widevine/FairPlay/SAMPLE-AES), canlı DASH, ~1,8 
 | `lib/net.js` | İstek, yeniden deneme, Referer/Origin için declarativeNetRequest kuralları |
 | `lib/util.js` | Yardımcılar (dosya adı, boyut, yt-dlp komutu) |
 | `guncelle.js` | GitHub'dan güncelleyen betik (aşağıya bak) |
+| `Kur.bat`, `Kaldir.bat` | Çift tıkla kurulum/kaldırma: `guncelle.js kur` ve `sil` komutlarını kendi klasörüyle çağırır. Kullanıcı komut yazmak istemiyor (CRLF satır sonu, yalnızca ASCII) |
 | `vendor/` | **Depoda yok.** ffmpeg.wasm sarmalayıcı + çekirdek (32 MB). Elle kurulan zip'te vardır, güncelleyici dokunmaz |
 | `icons/` | **Depoda yok** (ikili PNG dosyaları, yükleme aracı yalnızca metin taşıyor). Elle kurulan zip'te vardır; güncelleyici depoda olmayan dosyaları silmez, yani yerinde kalır |
 
 ## Güncelleme sistemi
 
-1. `guncelle.js kur <klasör> <kullanici/depo>` ayarı `%LOCALAPPDATA%\VideoYakala\config.json` dosyasına yazar,
+1. `Kur.bat` (çift tıkla) `guncelle.js kur <klasör> <kullanici/depo>` komutunu çalıştırır; o da ayarı `%LOCALAPPDATA%\VideoYakala\config.json` dosyasına yazar,
    kendini oraya kopyalar ve saatlik zamanlanmış görev (`VideoYakalaGuncelle`, `wscript` ile gizli) kurar.
 2. Çalışınca son commit'i bulur; değişmediyse çıkar. Değiştiyse dosyaları **commit sha'sına** bağlı adresten indirir
    (önbellek karışmasın), her dosyanın git blob sha1'ini doğrular, manifest'in adını kontrol eder. Biri bozuksa hiçbir şey yazmaz.
@@ -41,6 +42,13 @@ Yapamadıkları: YouTube, DRM (Widevine/FairPlay/SAMPLE-AES), canlı DASH, ~1,8 
 Sürüm çıkarmak: kodu değiştir, `manifest.json` içindeki `version` değerini artır, depoya yükle. Kullanıcının bilgisayarı en geç
 1 saat içinde alır. Hemen uygulamak için: `node "%LOCALAPPDATA%\VideoYakala\guncelle.js" --force`.
 `vendor/` değişirse tam zip ile elle yeniden kurulum gerekir.
+
+## İndirme (Releases)
+
+README'deki indirme bağlantısı `releases/latest/download/Video-Yakala.zip` adresine gider; yani yayındaki dosyanın adı her
+sürümde **tam olarak `Video-Yakala.zip`** olmalı. Zip içinde `video-yakala/` klasörü, `vendor/`, `icons/`, `Kur.bat`,
+`Kaldir.bat` ve `OKUBENI.txt` vardır. Yükleme araçları ikili dosya taşıyamadığı için release elle (GitHub web arayüzünden) açılır.
+Eklenti kodu otomatik güncellenir; zip yalnızca yeni kurulum için gereklidir. `vendor/` veya simgeler değişirse yeni release aç.
 
 ## Testler (Chromium + Playwright, yerel sunucu)
 
@@ -55,6 +63,7 @@ reddi, yanlış klasörde durma, `vendor/` korunması.
   düzeneğinden mi kaynaklandığı bilinmiyor. Yenileme *kararı* (aktif indirme varken yenilememe, bitince isteme) doğrulandı.
   Opera'da eklenti güncellemeden sonra kapalı kalırsa `opera://extensions` sayfasından açılır ve bu not güncellenmeli.
 - Windows zamanlanmış görev kurulumu (PowerShell komutu) Linux'ta çalıştırılamadı.
+- `Kur.bat` ve `Kaldir.bat` Windows'ta çalıştırılamadı (yalnızca elle gözden geçirildi).
 
 ## Sıradaki
 

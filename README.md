@@ -9,20 +9,22 @@ Opera ve Chrome için video indirme eklentisi (Manifest V3). Açık sayfadaki vi
 
 Yalnızca indirme iznin olan videolarda kullan.
 
-## Kurulum
+## İndir
 
-`vendor/` (ffmpeg.wasm, yaklaşık 31 MB) ve `icons/` klasörleri bu depoda yoktur. İlk kurulum için sahibinden tam zip dosyasını al,
-klasöre çıkar ve `opera://extensions` sayfasında **Geliştirici modu** → **Paketlenmemiş uzantı yükle** ile seç.
+**[Video-Yakala.zip](https://github.com/Defineci/video-yakala/releases/latest/download/Video-Yakala.zip)** (son sürüm, ffmpeg dahil, yaklaşık 10 MB)
 
-## Otomatik güncelleme
+Sağ taraftaki **Releases** bölümünden de inebilir. **Code → Download ZIP** düğmesini kullanma: o paket eksiktir (ffmpeg ve simgeler depoda yok).
 
-Node.js kuruluysa, bir kez (kendi yolunla):
+## Kurulum (Windows, komut yazmadan)
 
-```
-node "C:\yol\video-yakala\guncelle.js" kur "C:\yol\video-yakala" kullanici/video-yakala
-```
+1. Zip'i kalıcı bir klasöre çıkar (örneğin Belgeler). Klasörü sonradan silme veya taşıma.
+2. Klasördeki **`Kur.bat`** dosyasına çift tıkla. Otomatik güncellemeyi kurar (Node.js gerekir). "TAMAM" yazınca bir tuşa bas.
+3. Opera'da `opera://extensions` aç (Chrome'da `chrome://extensions`), **Geliştirici modu**nu aç,
+   **Paketlenmemiş uzantı yükle** ile o klasörü seç.
 
-Saatlik görev yeni sürümü indirir; `vendor/` klasörüne dokunmaz. Eklenti uygun olunca kendini yeniler.
-Kaldırmak için: `node "%LOCALAPPDATA%\VideoYakala\guncelle.js" sil`
+Bundan sonrası kendiliğinden olur: bilgisayar saatte bir bu depoya bakar, yeni sürüm varsa indirir, eklenti uygun olunca
+(indirme yokken) kendini yeniler.
+
+Güncellemeyi kaldırmak için klasördeki **`Kaldir.bat`** dosyasına çift tıkla; eklentiye dokunmaz.
 
 Geliştirici notları için [NOTLAR.md](NOTLAR.md).
