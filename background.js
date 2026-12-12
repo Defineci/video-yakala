@@ -267,7 +267,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
 });
 
 /* ---------- kendini yenileme ---------- */
-// guncelle.js yeni dosyaları yazunca guncelleme.json değişir; eklenti uygun olduğunda kendini yeniler.
+// guncelle.js yeni dosyaları yazınca guncelleme.json değişir; eklenti uygun olduğunda kendini yeniler.
 
 const readStamp = async () => {
   try { return (await (await fetch(chrome.runtime.getURL('guncelleme.json'), { cache: 'no-store' })).text()).trim(); }
