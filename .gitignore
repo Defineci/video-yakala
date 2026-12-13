@@ -1,3 +1,4 @@
 vendor/
 guncelleme.json
 *.yeni
+dist/

@@ -1,0 +1,53 @@
+VIDEO YAKALA 1.2
+
+KURULUM (Opera)
+1. Zip dosyasını kalıcı bir yere çıkar (örneğin Belgeler). Klasörü sonradan silme veya taşıma.
+2. Klasördeki "Kur.bat" dosyasına çift tıkla. Otomatik güncellemeyi kurar.
+   Pencerede "TAMAM" yazınca bir tuşa basıp kapat. (Node.js gerekir; yoksa pencere söyler.)
+3. Adres çubuğuna  opera://extensions  yazıp Enter'a bas.
+4. Sağ üstten "Geliştirici modu"nu (Developer mode) aç.
+5. "Paketlenmemiş uzantı yükle" (Load unpacked) düğmesine bas ve bu klasörü seç.
+   Doğru klasör, içinde manifest.json olan klasördür.
+6. Araç çubuğundaki uzantılar simgesinden Video Yakala'yı sabitle.
+
+Bundan sonra yeni sürümler kendiliğinden gelir: bilgisayar saatte bir GitHub'a bakar,
+eklenti uygun olunca (indirme yokken) kendini yeniler. Başka bir şey yapman gerekmez.
+
+ESKİ SÜRÜMDEN GEÇİŞ (1.0 veya 1.1 kuruluysa)
+1. Yeni zip'i ayıkla.
+2. İçindeki dosyaları şu an yüklü olan klasörün üstüne kopyala, "Dosyaları değiştir" de.
+3. Klasördeki "Kur.bat" dosyasına çift tıkla.
+4. opera://extensions sayfasında Video Yakala kartındaki yenile simgesine bas.
+5. Video sayfasını yenile.
+
+OTOMATİK GÜNCELLEMEYİ KALDIRMAK
+Klasördeki "Kaldir.bat" dosyasına çift tıkla. Eklentiye dokunmaz, yalnızca saatlik görevi kaldırır.
+Günlük: %LOCALAPPDATA%\VideoYakala\guncelle.log
+
+KULLANIM
+1. Video sayfasını aç ve videoyu oynat. Simgede yeşil bir ok çıkar.
+2. Simgeye tıkla, çözünürlüğü seç, "İndir"e bas.
+3. İlerleme aynı kartta görünür. Pencereyi kapatsan da indirme sürer; yüzde simgenin üstünde yazar.
+4. Canlı yayında "Kaydet", bitirmek için "Durdur ve kaydet".
+
+ÇÖZÜNÜRLÜK
+Kutuda yalnızca bir seçenek varsa sayfa tek sürüm göstermiş demektir. Sitenin oynatıcısında
+kaliteyi değiştirip eklentiyi tekrar aç; yeni sürüm de listeye gelebilir.
+
+Kurulumdan önce açık olan sayfaları bir kez yenile.
+
+DESTEKLENMEYENLER
+- YouTube (yt-dlp kullan)
+- DRM korumalı yayınlar (Netflix, Disney+, Prime Video vb.)
+- Canlı DASH yayınları
+- Çok büyük videolar (yaklaşık 1,8 GB üstü) MP4'e çevrilmez; ham dosya olarak kaydedilir,
+  görüntü ve ses ayrıysa iki dosya olur.
+
+SORUN OLURSA
+Siteyi, ekranda yazan hata mesajını ve simgede ok çıkıp çıkmadığını not et.
+
+Yalnızca indirme iznin olan videolarda kullan.
+
+KULLANILAN BİLEŞENLER
+ffmpeg.wasm: @ffmpeg/ffmpeg 0.12.15 (MIT), @ffmpeg/core 0.12.10 (GPL-2.0-or-later)
+https://github.com/ffmpegwasm/ffmpeg.wasm
