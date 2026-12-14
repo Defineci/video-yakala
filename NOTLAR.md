@@ -1,6 +1,6 @@
 # Video Yakala: çalışma notları
 
-Son güncelleme: 2026-12-12 · Sürüm 1.2.0 · Dil: Türkçe (kullanıcıyla Türkçe, kısa ve adım adım yaz).
+Son güncelleme: 2026-12-15 · Sürüm 1.2.0 · Dil: Türkçe (kullanıcıyla Türkçe, kısa ve adım adım yaz).
 
 ## Durum
 
@@ -27,7 +27,9 @@ Yapamadıkları: YouTube, DRM (Widevine/FairPlay/SAMPLE-AES), canlı DASH, ~1,8 
 | `guncelle.js` | GitHub'dan güncelleyen betik (aşağıya bak) |
 | `Kur.bat`, `Kaldir.bat` | Çift tıkla kurulum/kaldırma: `guncelle.js kur` ve `sil` komutlarını kendi klasörüyle çağırır. Kullanıcı komut yazmak istemiyor (CRLF satır sonu, yalnızca ASCII) |
 | `vendor/` | **Depoda yok.** ffmpeg.wasm sarmalayıcı + çekirdek (32 MB). Elle kurulan zip'te vardır, güncelleyici dokunmaz |
-| `icons/` | **Depoda yok** (ikili PNG dosyaları, yükleme aracı yalnızca metin taşıyor). Elle kurulan zip'te vardır; güncelleyici depoda olmayan dosyaları silmez, yani yerinde kalır |
+| `icons/` | **Depoda yok** (ikili PNG; base64 olarak `tools/icons.json` içinde). Release zip'inde vardır; güncelleyici depoda olmayan dosyaları silmez, yani yerinde kalır |
+| `tools/build.js`, `tools/icons.json` | Release zip'ini üretir (aşağıda "İndirme"). Paketlere girmez |
+| `.github/workflows/yayinla.yml` | Release'i otomatik açan GitHub Actions iş akışı |
 
 ## Güncelleme sistemi
 
@@ -45,10 +47,15 @@ Sürüm çıkarmak: kodu değiştir, `manifest.json` içindeki `version` değeri
 
 ## İndirme (Releases)
 
-README'deki indirme bağlantısı `releases/latest/download/Video-Yakala.zip` adresine gider; yani yayındaki dosyanın adı her
-sürümde **tam olarak `Video-Yakala.zip`** olmalı. Zip içinde `video-yakala/` klasörü, `vendor/`, `icons/`, `Kur.bat`,
-`Kaldir.bat` ve `OKUBENI.txt` vardır. Yükleme araçları ikili dosya taşıyamadığı için release elle (GitHub web arayüzünden) açılır.
-Eklenti kodu otomatik güncellenir; zip yalnızca yeni kurulum için gereklidir. `vendor/` veya simgeler değişirse yeni release aç.
+README'deki indirme bağlantısı `releases/latest/download/Video-Yakala.zip` adresine gider. Release'i **GitHub Actions** açar
+(`.github/workflows/yayinla.yml`): `manifest.json`, `OKUBENI.txt`, `Kur.bat`, `Kaldir.bat`, `tools/` ya da iş akışı dosyası `main`'e
+itilince `tools/build.js` zip'i üretir (depodaki dosyalar + npm'den sabit sha256'lı ffmpeg + `tools/icons.json` içindeki simgeler)
+ve `v<sürüm>` etiketiyle yayınlar. Yeni sürüm için yalnızca `manifest.json` içindeki `version` değerini artırıp itmek yeter.
+Zip içinde `video-yakala/` klasörü, `vendor/`, `icons/`, `Kur.bat`, `Kaldir.bat` ve `OKUBENI.txt` vardır. Eklenti kodu otomatik
+güncellenir; zip yalnızca yeni kurulum içindir. Kullanıcının GitHub token'ında **Workflows** izni açık olmalı (açık, 2026-12-15).
+
+Uyarı: simgeler ikili olduğu için `tools/icons.json` içinde base64 durur. Yükleme araçları yalnızca metin taşıdığından bu uzun
+metni yüklerken harf kayabilir; her yüklemeden sonra raw adresinden indirip yerelle karşılaştır (build sha256 tutmazsa durur).
 
 ## Testler (Chromium + Playwright, yerel sunucu)
 
