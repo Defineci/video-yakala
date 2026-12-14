@@ -1,0 +1,40 @@
+name: Yayınla
+
+# Sürüm (manifest.json) ya da paketleme dosyaları değişince Video-Yakala.zip üretilir ve Releases'e konur.
+on:
+  push:
+    branches: [main]
+    paths:
+      - manifest.json
+      - OKUBENI.txt
+      - Kur.bat
+      - Kaldir.bat
+      - tools/**
+      - .github/workflows/yayinla.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  paketle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Paketi üret
+        run: node tools/build.js
+      - name: Releases'e koy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./manifest.json').version")
+          TAG="v$VERSION"
+          NOTES="Tam paket (ffmpeg ve simgeler dahil). Zip'i çıkar, Kur.bat dosyasına çift tıkla, sonra opera://extensions sayfasından klasörü yükle. Ayrıntı: OKUBENI.txt"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/Video-Yakala.zip --clobber
+          else
+            gh release create "$TAG" dist/Video-Yakala.zip --title "Video Yakala $VERSION" --notes "$NOTES" --latest
+          fi
