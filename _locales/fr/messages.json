@@ -1,0 +1,359 @@
+{
+  "extDescription": {
+    "message": "Trouve les vidéos de la page ouverte et les télécharge en MP4 / HLS / DASH."
+  },
+  "popup_settings": {
+    "message": "Paramètres"
+  },
+  "popup_askWhere": {
+    "message": "Demander où enregistrer"
+  },
+  "popup_clear": {
+    "message": "Vider la liste"
+  },
+  "popup_count": {
+    "message": "Vidéos : {n}"
+  },
+  "popup_default": {
+    "message": "Par défaut"
+  },
+  "popup_reading": {
+    "message": "Lecture…"
+  },
+  "popup_single": {
+    "message": "Option unique"
+  },
+  "popup_audioOnly": {
+    "message": "Audio uniquement"
+  },
+  "popup_quality": {
+    "message": "Qualité"
+  },
+  "popup_download": {
+    "message": "Télécharger"
+  },
+  "popup_record": {
+    "message": "Enregistrer"
+  },
+  "popup_live": {
+    "message": "EN DIRECT"
+  },
+  "popup_drm": {
+    "message": "Protégée par DRM, téléchargement impossible."
+  },
+  "popup_drmPage": {
+    "message": "Cette page utilise un lecteur protégé par DRM. Les vidéos protégées ne peuvent pas être téléchargées."
+  },
+  "popup_copyLink": {
+    "message": "Copier le lien"
+  },
+  "popup_ytdlp": {
+    "message": "Commande yt-dlp"
+  },
+  "popup_copied": {
+    "message": "Copié"
+  },
+  "popup_listFailed": {
+    "message": "Impossible de lire la liste du flux : {reason}"
+  },
+  "popup_youtube": {
+    "message": "Cette extension ne prend pas en charge YouTube."
+  },
+  "popup_emptyTitle": {
+    "message": "Aucune vidéo trouvée pour le moment"
+  },
+  "popup_emptyHint": {
+    "message": "Lancez la vidéo. Si rien n'apparaît, rechargez la page et relancez-la."
+  },
+  "popup_others": {
+    "message": "Autres téléchargements"
+  },
+  "popup_done": {
+    "message": "Téléchargé"
+  },
+  "popup_show": {
+    "message": "Afficher dans le dossier"
+  },
+  "popup_close": {
+    "message": "Fermer"
+  },
+  "popup_failed": {
+    "message": "Échec du téléchargement : {reason}"
+  },
+  "popup_stop": {
+    "message": "Arrêter et enregistrer"
+  },
+  "popup_pause": {
+    "message": "Pause"
+  },
+  "popup_resume": {
+    "message": "Reprendre"
+  },
+  "popup_paused": {
+    "message": "En pause"
+  },
+  "popup_cancel": {
+    "message": "Annuler"
+  },
+  "popup_recording": {
+    "message": "Enregistrement"
+  },
+  "popup_left": {
+    "message": "{time} restantes"
+  },
+  "step_saving": {
+    "message": "Enregistrement…"
+  },
+  "step_merging": {
+    "message": "Fusion…"
+  },
+  "note_multiPeriod": {
+    "message": "Cette vidéo comporte plusieurs parties ; la plus longue est en cours de téléchargement."
+  },
+  "note_separateTracks": {
+    "message": "Fusion impossible ; la vidéo et l'audio ont été enregistrés dans des fichiers séparés."
+  },
+  "note_rawFile": {
+    "message": "Conversion en MP4 impossible ; enregistré en fichier brut (s'ouvre avec VLC)."
+  },
+  "err_notHls": {
+    "message": "Ce n'est pas une liste HLS valide"
+  },
+  "err_notDash": {
+    "message": "Ce n'est pas un fichier DASH valide"
+  },
+  "err_dashEmpty": {
+    "message": "Le fichier DASH ne contient rien"
+  },
+  "err_http": {
+    "message": "Le serveur a répondu {status}"
+  },
+  "err_drm": {
+    "message": "Cette vidéo est protégée par DRM et ne peut pas être téléchargée."
+  },
+  "err_liveDash": {
+    "message": "Les flux DASH en direct ne sont pas encore pris en charge."
+  },
+  "err_noStream": {
+    "message": "Aucun flux à télécharger trouvé"
+  },
+  "err_dashUnsupported": {
+    "message": "Ce format DASH n'est pas pris en charge"
+  },
+  "err_noSegments": {
+    "message": "La liste ne contient aucun segment vidéo"
+  },
+  "err_noPart": {
+    "message": "Aucun segment à télécharger trouvé"
+  },
+  "err_cancelled": {
+    "message": "Annulé"
+  },
+  "err_interrupted": {
+    "message": "La connexion a été coupée"
+  },
+  "err_quota": {
+    "message": "Espace disque insuffisant."
+  },
+  "err_emptyOutput": {
+    "message": "Le fichier fusionné est vide"
+  },
+  "err_saveFailed": {
+    "message": "Le fichier n'a pas pu être enregistré, ou l'enregistrement a été annulé"
+  },
+  "err_engineStart": {
+    "message": "Le moteur de téléchargement n’a pas pu démarrer"
+  },
+  "err_interruptedDownload": {
+    "message": "Le téléchargement a été interrompu"
+  },
+  "err_engineTabClosed": {
+    "message": "L'onglet de téléchargement a été fermé"
+  },
+  "err_engineStopped": {
+    "message": "Le téléchargement s'est arrêté de façon inattendue"
+  },
+  "notify_done": {
+    "message": "Téléchargement terminé"
+  },
+  "notify_failed": {
+    "message": "Échec du téléchargement"
+  },
+  "engine_page": {
+    "message": "Video Yakala télécharge en arrière-plan. Cet onglet se ferme tout seul à la fin."
+  },
+  "opt_title": {
+    "message": "Paramètres"
+  },
+  "opt_subtitle": {
+    "message": "Trouvez et téléchargez les vidéos de la page que vous consultez."
+  },
+  "opt_saved": {
+    "message": "Enregistré"
+  },
+  "opt_general": {
+    "message": "Général"
+  },
+  "opt_language": {
+    "message": "Langue"
+  },
+  "opt_languageHint": {
+    "message": "Automatique suit la langue de votre navigateur."
+  },
+  "opt_auto": {
+    "message": "Automatique"
+  },
+  "opt_theme": {
+    "message": "Thème"
+  },
+  "opt_themeAuto": {
+    "message": "Comme le système"
+  },
+  "opt_themeLight": {
+    "message": "Clair"
+  },
+  "opt_themeDark": {
+    "message": "Sombre"
+  },
+  "opt_downloads": {
+    "message": "Téléchargements"
+  },
+  "opt_quality": {
+    "message": "Qualité préférée"
+  },
+  "opt_qualityHint": {
+    "message": "Présélectionnée dans le menu de qualité. Si cette taille n'existe pas, la plus proche en dessous est utilisée."
+  },
+  "opt_qHighest": {
+    "message": "La plus haute disponible"
+  },
+  "opt_qLowest": {
+    "message": "La plus basse disponible"
+  },
+  "opt_saveAs": {
+    "message": "Demander où enregistrer"
+  },
+  "opt_saveAsHint": {
+    "message": "Afficher la boîte d'enregistrement pour chaque fichier."
+  },
+  "opt_subfolder": {
+    "message": "Sous-dossier"
+  },
+  "opt_subfolderHint": {
+    "message": "Dans le dossier de téléchargement du navigateur. Laissez vide pour enregistrer directement dedans."
+  },
+  "opt_template": {
+    "message": "Nom du fichier"
+  },
+  "opt_templateHint": {
+    "message": "Utilisez {title} pour le titre de la page, {site} pour le site web et {date} pour la date du jour."
+  },
+  "opt_addRes": {
+    "message": "Ajouter la résolution au nom"
+  },
+  "opt_addResHint": {
+    "message": "Seulement si la vidéo existe en plusieurs qualités, par exemple « (720p) »."
+  },
+  "opt_example": {
+    "message": "Exemple :"
+  },
+  "opt_network": {
+    "message": "Réseau"
+  },
+  "opt_connections": {
+    "message": "Connexions parallèles"
+  },
+  "opt_connectionsHint": {
+    "message": "Nombre de segments téléchargés en même temps. Moins de connexions sollicitent moins votre réseau."
+  },
+  "opt_speed": {
+    "message": "Limite de débit"
+  },
+  "opt_speedHint": {
+    "message": "Empêche les téléchargements d'occuper toute votre connexion, par exemple pendant une partie ou un appel."
+  },
+  "opt_unlimited": {
+    "message": "Illimité"
+  },
+  "opt_detection": {
+    "message": "Détection et alertes"
+  },
+  "opt_minSize": {
+    "message": "Plus petit fichier listé"
+  },
+  "opt_minSizeHint": {
+    "message": "Les fichiers directs plus petits que cette taille (clics, sons de notification) sont ignorés."
+  },
+  "opt_everything": {
+    "message": "Tout afficher"
+  },
+  "opt_badge": {
+    "message": "Pastille de la barre d'outils"
+  },
+  "opt_badgeHint": {
+    "message": "Affiche une flèche quand une vidéo est trouvée, puis la progression pendant le téléchargement."
+  },
+  "opt_notify": {
+    "message": "Notifications"
+  },
+  "opt_notifyHint": {
+    "message": "Me prévenir quand un téléchargement se termine ou échoue."
+  },
+  "opt_about": {
+    "message": "À propos et mises à jour"
+  },
+  "opt_version": {
+    "message": "Version"
+  },
+  "opt_autoOn": {
+    "message": "Les mises à jour automatiques sont activées (build {build})."
+  },
+  "opt_autoOff": {
+    "message": "Les mises à jour automatiques sont désactivées. Lancez le programme d'installation de la page de téléchargement pour les activer."
+  },
+  "opt_updates": {
+    "message": "Rechercher des mises à jour"
+  },
+  "opt_updatesHint": {
+    "message": "Consulte GitHub uniquement quand vous appuyez sur le bouton."
+  },
+  "opt_check": {
+    "message": "Vérifier maintenant"
+  },
+  "opt_checking": {
+    "message": "Vérification…"
+  },
+  "opt_upToDate": {
+    "message": "Vous avez la dernière version."
+  },
+  "opt_newAuto": {
+    "message": "La version {version} est disponible. Elle s'installera toute seule d'ici environ une heure."
+  },
+  "opt_newManual": {
+    "message": "La version {version} est disponible. Téléchargez-la depuis la page des versions."
+  },
+  "opt_checkFailed": {
+    "message": "Impossible de joindre GitHub. Réessayez plus tard."
+  },
+  "opt_github": {
+    "message": "Page du projet"
+  },
+  "opt_download": {
+    "message": "Téléchargements"
+  },
+  "opt_report": {
+    "message": "Signaler un problème"
+  },
+  "opt_privacy": {
+    "message": "Tout fonctionne sur votre ordinateur. L'extension ne communique qu'avec les sites dont vous enregistrez les vidéos et, quand vous appuyez sur le bouton ci-dessus, avec GitHub. Aucune donnée n'est collectée."
+  },
+  "opt_legal": {
+    "message": "À utiliser uniquement pour des vidéos que vous avez le droit de télécharger. Les flux protégés par DRM et YouTube ne sont pas pris en charge."
+  },
+  "opt_reset": {
+    "message": "Réinitialiser tous les paramètres"
+  },
+  "opt_resetConfirm": {
+    "message": "Rétablir tous les paramètres par défaut ?"
+  }
+}
