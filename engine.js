@@ -426,5 +426,5 @@ async function finish(ctx, tracks) {
   if (result) return save(ctx, result.blob, `${name}.${result.ext}`);
   await ctx.note(tracks.audio ? 'note_separateTracks' : 'note_rawFile');
   await save(ctx, tracks.video.file, `${name}.${tracks.video.ext}`);
-  if (tracks.audio) await save(ctx, tracks.video.file, `${name} (audio).${tracks.audio.ext === 'mp4' ? 'm4a' : tracks.audio.ext}`);
+  if (tracks.audio) await save(ctx, tracks.audio.file, `${name} (audio).${tracks.audio.ext === 'mp4' ? 'm4a' : tracks.audio.ext}`);
 }
