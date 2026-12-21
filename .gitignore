@@ -1,4 +1,7 @@
 vendor/
 guncelleme.json
-*.yeni
 dist/
+*.tmp
+node_modules/
+selftest-windows.txt
+release-notes.md
