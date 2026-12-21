@@ -105,14 +105,18 @@ async function update({ force = false } = {}) {
   const entries = tree.tree.filter((e) => e.type === 'blob' && wanted(e.path));
   if (!entries.some((e) => e.path === 'manifest.json')) throw new Error('manifest.json is missing in the repository');
 
-  // download and verify everything first; if one file is damaged nothing is touched
+  // Only files that differ from the ones on disk are downloaded (compared with Git's own hash).
+  // Everything is downloaded and verified first; if one file is damaged nothing is touched.
+  const local = (p) => { try { return fs.readFileSync(path.join(target, ...p.split('/'))); } catch { return null; } };
   const files = new Map();
   for (const e of entries) {
+    const old = force ? null : local(e.path);
+    if (old && blobSha(old) === e.sha) continue;
     const buf = await get(`${raw}/${cfg.repo}/${sha}/${e.path.split('/').map(encodeURIComponent).join('/')}`);
     if (blobSha(buf) !== e.sha) throw new Error(`${e.path} arrived damaged, will retry`);
     files.set(e.path, buf);
   }
-  const manifest = JSON.parse(files.get('manifest.json').toString('utf8'));
+  const manifest = JSON.parse((files.get('manifest.json') || local('manifest.json')).toString('utf8'));
   if (manifest.name !== 'Video Yakala') throw new Error('manifest.json does not belong to this extension');
 
   const current = fs.existsSync(path.join(target, 'manifest.json'))
@@ -121,16 +125,20 @@ async function update({ force = false } = {}) {
 
   // the manifest and the notification file go last so the extension never sees a half-finished update
   for (const [p, buf] of files) if (p !== 'manifest.json') await write(path.join(target, ...p.split('/')), buf);
-  await write(path.join(target, 'manifest.json'), files.get('manifest.json'));
-  await write(path.join(target, 'guncelleme.json'), sha + '\n');
+  if (files.has('manifest.json')) await write(path.join(target, 'manifest.json'), files.get('manifest.json'));
+  // the extension reloads when this file changes, so it only changes when an extension file did
+  const stamp = path.join(target, 'guncelleme.json');
+  if (files.size || !fs.existsSync(stamp)) await write(stamp, sha + '\n');
 
   if (files.has('guncelle.js')) await write(path.join(HOME, 'guncelle.js'), files.get('guncelle.js'));
   if (!fs.existsSync(path.join(target, 'vendor', 'core', 'ffmpeg-core.wasm'))) {
     log('warning: vendor/core/ffmpeg-core.wasm is missing; merging to MP4 will not work. Install the full package once more.');
   }
   writeConfig({ ...cfg, lastSha: sha, etag: latest.etag || undefined });
-  log(`updated ${current.version} -> ${manifest.version} (${files.size} files, ${sha.slice(0, 7)})`);
-  return true;
+  log(files.size
+    ? `updated ${current.version} -> ${manifest.version} (${files.size} files, ${sha.slice(0, 7)})`
+    : `up to date ${sha.slice(0, 7)} (no extension file changed)`);
+  return files.size > 0;
 }
 
 function ps(script) {
@@ -182,6 +190,8 @@ async function install(args, opts = {}) {
 // Removes the task and the settings. Files that are in use (the running setup program) are returned.
 function uninstall({ keep = [], quiet: silent = false } = {}) {
   if (process.platform === 'win32') { try { ps(`Unregister-ScheduledTask -TaskName '${TASK}' -Confirm:$false`); } catch { /* there was none */ } }
+  // without this file the extension's settings page shows that automatic updates are off
+  try { fs.rmSync(path.join(readConfig().target, 'guncelleme.json'), { force: true }); } catch { /* never installed */ }
   const left = [];
   if (fs.existsSync(HOME)) {
     for (const name of fs.readdirSync(HOME)) {
