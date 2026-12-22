@@ -20,6 +20,7 @@ Unpack this zip somewhere it can stay, for example  C:\Tools\video-yakala
        Chrome  chrome://extensions
        Edge    edge://extensions
   b. Turn on "Developer mode" (top right in Chrome and Edge, top right or left in Opera).
+     LEAVE IT ON: without it the browser may switch the extension off.
   c. Click "Load unpacked" and pick the unpacked folder - the one that contains manifest.json.
 
 The Video Yakala icon appears in the toolbar. Open any page with a video, press play,
@@ -49,7 +50,8 @@ Problems?
 ---------
 - "Manifest file is missing or unreadable": you picked the wrong folder. Pick the one that
   contains manifest.json.
-- The extension is switched off after an update: open the extensions page and switch it on.
+- The extension is switched off after an update: open the extensions page, check that
+  "Developer mode" is still on, and switch the extension on.
 - Videos protected by DRM (Netflix, Disney+ and similar) and YouTube are not supported.
 
 Report anything else here: https://github.com/Defineci/video-yakala/issues

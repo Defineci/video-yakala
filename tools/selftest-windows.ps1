@@ -132,20 +132,28 @@ public static class WindowProbe {
   $baseline = @([WindowProbe]::Visible()).Count
   Start-ScheduledTask -TaskName $Task
   $grew = $false
+  $direct = $false
   $maxWindows = $baseline
   for ($i = 0; $i -lt 240; $i++) {
     Start-Sleep -Milliseconds 500
     $now = @([WindowProbe]::Visible()).Count
     if ($now -gt $maxWindows) { $maxWindows = $now }
     if ((Test-Path $log) -and ((Get-Item $log).Length -gt $before)) { $grew = $true; break }
+    # Windows starts this kind of task only while the user is logged on at a desktop; a build machine may have no such session
+    if ($i -eq 40 -and (Get-ScheduledTaskInfo -TaskName $Task).LastTaskResult -in 267011, 2147946720) {
+      Note 'SKIP task start: Windows did not start the task (no logged-on desktop session); running the same hidden script directly'
+      $direct = $true
+      Start-Process -FilePath 'wscript.exe' -ArgumentList '//B', '//Nologo', ('"' + (Join-Path $Home_ 'calistir.vbs') + '"')
+    }
   }
-  Check 'starting the task makes the updater write to guncelle.log' $grew
+  Check 'the scheduled command makes the updater write to guncelle.log' $grew
   if (Test-Path $log) { Note ("Last log lines:`n" + ((Get-Content $log -Tail 4) -join "`n")) }
   Note ("Visible console windows: before=$baseline, highest while the task ran=$maxWindows")
   Check 'no new console window appeared while the task ran' ($maxWindows -le $baseline)
   for ($i = 0; $i -lt 40 -and (Get-Task).State -eq 'Running'; $i++) { Start-Sleep -Milliseconds 500 }
   $info = Get-ScheduledTaskInfo -TaskName $Task
-  Check 'task result is 0' ($info.LastTaskResult -eq 0) ("result " + $info.LastTaskResult)
+  if ($direct) { Note ("SKIP task result: the task itself was not started (result " + $info.LastTaskResult + ")") }
+  else { Check 'task result is 0' ($info.LastTaskResult -eq 0) ("result " + $info.LastTaskResult) }
   # GitHub may refuse anonymous requests from a shared runner address (rate limit); the updater treats that as "try again later"
   $lastLine = if (Test-Path $log) { [string](Get-Content $log -Tail 1) } else { '' }
   $transient = $lastLine -match 'HTTP (403|429|5\d\d)|fetch failed|timeout|abort|damaged'
