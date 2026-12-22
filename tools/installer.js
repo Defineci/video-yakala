@@ -204,11 +204,40 @@ function ask(question) {
 
 const pause = async (silent) => { if (!silent && process.stdin.isTTY) await ask(T.enter); };
 
+// The text travels in an environment variable: no quoting, and non-English letters arrive intact (clip.exe garbles UTF-8).
 function toClipboard(text) {
-  try { if (process.platform === 'win32') spawnSync('clip', { input: text, windowsHide: true }); } catch { /* the path is printed anyway */ }
+  if (process.platform !== 'win32') return;
+  try {
+    spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', 'Set-Clipboard -Value $env:VY_CLIP'],
+      { env: { ...process.env, VY_CLIP: text }, windowsHide: true, timeout: 20000 });
+  } catch { /* the path is printed anyway */ }
 }
 
 const samePath = (a, b) => path.resolve(a).toLowerCase() === path.resolve(b).toLowerCase();
+
+// A running program cannot delete itself. A small script run by wscript (no window) does it once we are gone.
+// (Passing a command with quoted paths to cmd.exe does not work here: Node escapes the quotes in a way cmd cannot read.)
+function removeLater() {
+  const script = path.join(os.tmpdir(), `video-yakala-cleanup-${process.pid}.vbs`);
+  // UTF-16 with a byte order mark, so that paths with non-English letters survive
+  fs.writeFileSync(script, '\ufeff' + [
+    'On Error Resume Next',
+    'Set fso = CreateObject("Scripting.FileSystemObject")',
+    'For i = 1 To 600',
+    '  WScript.Sleep 1000',
+    `  If fso.FileExists("${path.join(HOME, 'config.json')}") Then Exit For`, // installed again in the meantime
+    `  fso.DeleteFile "${PROGRAM}", True`,
+    `  If Not fso.FileExists("${PROGRAM}") Then`,
+    `    Set folder = fso.GetFolder("${HOME}")`,
+    '    If folder.Files.Count = 0 And folder.SubFolders.Count = 0 Then folder.Delete',
+    '    Exit For',
+    '  End If',
+    'Next',
+    'fso.DeleteFile WScript.ScriptFullName, True',
+    ''
+  ].join('\r\n'), 'utf16le');
+  spawn('wscript.exe', ['//B', '//Nologo', script], { detached: true, stdio: 'ignore', cwd: os.tmpdir() }).unref();
+}
 
 /* ---------- install / uninstall ---------- */
 
@@ -237,11 +266,7 @@ async function uninstall(silent) {
   let deleteFiles = silent;
   if (!silent) deleteFiles = /^(y|j|s|o|e|д)/i.test(await ask(T.delExt));
   const left = loadUpdater().uninstall({ keep: deleteFiles ? [] : ['extension'], quiet: true });
-  // a running program cannot delete itself; a small hidden command does it a moment after we exit
-  if (left.length && process.platform === 'win32') {
-    const cmd = `ping -n 3 127.0.0.1 >nul & del /f /q "${PROGRAM}" & rmdir "${HOME}"`;
-    spawn('cmd.exe', ['/c', cmd], { detached: true, stdio: 'ignore', windowsHide: true }).unref();
-  }
+  if (process.platform === 'win32' && (left.length || samePath(process.execPath, PROGRAM))) removeLater();
   say('', T.removed, '');
 }
 
