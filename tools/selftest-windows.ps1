@@ -233,6 +233,34 @@ Try-Run {
   Check 'Uninstall.bat left the extension folder alone' (Test-Path (Join-Path $folder 'manifest.json'))
 }
 
+Section '9. A user folder with non-English letters'
+Try-Run {
+  # a Windows user name such as this ends up in every path; both hidden scripts must still read it
+  $name = 'vy ' + [char]0x015E + [char]0x00FC + 'kr' + [char]0x00FC + ' ' + [char]0x011F + [char]0x0131
+  $env:VY_HOME = Join-Path $env:RUNNER_TEMP $name
+  try {
+    Note ("Folder: " + $env:VY_HOME)
+    $r = Run-Exe $Exe @('--silent')
+    Check 'exit code 0' ($r.Code -eq 0) ("exit " + $r.Code)
+    $clip = [string](Get-Clipboard -Raw -ErrorAction SilentlyContinue)
+    if ($clip) { Check 'the path copied to the clipboard is intact' ($clip.Trim() -eq (Join-Path $env:VY_HOME 'extension')) $clip.Trim() }
+    else { Note 'SKIP clipboard: nothing could be read from it on this machine' }
+    $log = Join-Path $env:VY_HOME 'guncelle.log'
+    $before = if (Test-Path $log) { (Get-Item $log).Length } else { 0 }
+    Start-Process -FilePath 'wscript.exe' -ArgumentList '//B', '//Nologo', ('"' + (Join-Path $env:VY_HOME 'calistir.vbs') + '"')
+    $grew = $false
+    for ($i = 0; $i -lt 120 -and -not $grew; $i++) { Start-Sleep -Milliseconds 500; $grew = (Test-Path $log) -and ((Get-Item $log).Length -gt $before) }
+    Check 'the hidden script starts the updater from that folder' $grew
+    for ($i = 0; $i -lt 120 -and (Get-Process -Name 'VideoYakala' -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Milliseconds 500 }
+    $r = Run-Exe (Join-Path $env:VY_HOME 'VideoYakala.exe') @('--uninstall', '--silent')
+    Check 'exit code 0' ($r.Code -eq 0) ("exit " + $r.Code)
+    Check 'task removed' ($null -eq (Get-Task))
+    $gone = $false
+    for ($i = 0; $i -lt 40 -and -not $gone; $i++) { Start-Sleep -Milliseconds 500; $gone = -not (Test-Path $env:VY_HOME) }
+    Check 'installed program and settings folder removed a moment later' $gone
+  } finally { Remove-Item Env:\VY_HOME }
+}
+
 Note ''
 Note ("RESULT: " + ($script:total - $script:failed) + " of " + $script:total + " checks passed, " + $script:failed + " failed")
 if ($script:failed -gt 0) { exit 1 }
