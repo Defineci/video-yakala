@@ -1,6 +1,6 @@
 # Video Yakala - working notes
 
-For whoever (human or AI assistant) continues this project. Last updated 2026-12-22, version 1.3.0.
+For whoever (human or AI assistant) continues this project. Last updated 2026-12-23, version 1.3.1.
 The repository is English-only.
 
 ## State
@@ -76,7 +76,8 @@ needs a new download from the releases page.
 2. **setup-exe** (Windows): builds `Video-Yakala-Setup.exe` with `tools/make-sea.js`, then **tests it on the runner**:
    silent install, files present, scheduled task registered with `wscript.exe` and a hidden-window script, `--update` run,
    starting the task and watching the log grow, repair run, uninstall (from the downloaded copy and from the installed copy, which
-   deletes itself). The report is attached to the release as `selftest-windows.txt` (always, also on failure).
+   deletes itself), the zip's batch files, and a settings folder with non-English letters. The report is attached to the release as
+   `selftest-windows.txt` (always, also on failure).
    The `.exe` is attached **only if the self-test passes**.
 
 The `.exe` is not code-signed, so Windows SmartScreen shows "Windows protected your PC" (More info -> Run anyway). `make-sea.js`
@@ -87,6 +88,11 @@ removes Node's own signature before injecting the program (an invalid leftover s
 - **Never retype base64 or long generated text** in a chat tool call: one wrong character corrupts it silently. Binary assets live in
   `tools/icons.json`; after every push download the raw file and compare it with the local one. The build refuses wrong hashes.
 - The GitHub tools available in some sessions push text only, in small calls (large calls get cut off). Verify every push with the raw URL.
+- `spawn('cmd.exe', ['/c', 'del "path"'])` does not work on Windows: Node escapes the quotes with backslashes, which cmd cannot read.
+  The self-delete therefore runs a small `wscript` script.
+- `wscript` reads a script without a byte order mark in the system's ANSI code page. Write `.vbs` files as UTF-16LE with a BOM,
+  or paths under user names with non-English letters break.
+- Windows checkouts convert line endings unless told not to; `.gitattributes` keeps LF so files match Git's hashes.
 - Chromium switches an unpacked extension off when it reloads while Developer mode is off (disable reason
   `unsupportedDeveloperExtension`). Real users have it on; a test profile must enable it
   (`chrome.developerPrivate.updateProfileConfiguration` on `chrome://extensions`) before testing self-reload.
@@ -109,12 +115,16 @@ Upgrade rehearsal from the 1.2.0 files with the 1.2.0 updater: it installs 1.3.0
 headless Chromium reloads into 1.3.0 about a minute later.
 
 Not verified outside the CI self-test: Opera itself, real websites, `chrome.runtime.reload()` behaviour in Opera
-(if the extension stays off after an update there, switch it on in `opera://extensions` and note it here), that no window ever
-flashes during the hourly task (the task is built for it and its definition is checked, but nobody looked at a screen),
+(if the extension stays off after an update there, switch it on in `opera://extensions` and note it here), that no window flashes
+during the hourly task on a real desktop (the probe of the self-test saw none on the runner, but nobody looked at a screen),
 SmartScreen behaviour of the unsigned `.exe`.
 
 ## Ideas
 
+- **VBScript is going away:** Microsoft plans to disable it by default with the 2027 Windows 11 feature update
+  ([FAQ](https://techcommunity.microsoft.com/blog/windows-itpro-blog/vbscript-deprecation-frequently-asked-questions/4581478)).
+  The hidden hourly task and the self-delete use it through `wscript`, so another way to start hidden is needed before then
+  (for example a copy of the setup program marked as a windowless program, tested with the window probe of the self-test).
 - Ask the owner which sites fail (site, whether the arrow appeared, the message) and fix those.
 - A `LICENSE` file (none chosen yet: MIT would be the usual choice, but `@ffmpeg/core` is GPL-2.0-or-later and is only downloaded, not modified).
 - Code signing for the `.exe` (a paid certificate or a free open-source signing programme) would remove the SmartScreen warning.

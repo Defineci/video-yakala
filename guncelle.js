@@ -148,7 +148,8 @@ function ps(script) {
 // The task starts a tiny script through wscript with the window style "hidden", so nothing ever flashes on screen.
 function schedule(command) {
   const vbs = path.join(HOME, 'calistir.vbs');
-  fs.writeFileSync(vbs, `CreateObject("WScript.Shell").Run "${command.replace(/"/g, '""')}", 0, False\r\n`);
+  // UTF-16 with a byte order mark: without it wscript garbles user names with non-English letters
+  fs.writeFileSync(vbs, `\ufeffCreateObject("WScript.Shell").Run "${command.replace(/"/g, '""')}", 0, False\r\n`, 'utf16le');
   const q = (s) => s.replace(/'/g, "''");
   ps(`
 $a = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument '//B //Nologo "${q(vbs)}"'
