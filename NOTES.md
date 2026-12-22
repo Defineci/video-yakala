@@ -87,6 +87,9 @@ removes Node's own signature before injecting the program (an invalid leftover s
 - **Never retype base64 or long generated text** in a chat tool call: one wrong character corrupts it silently. Binary assets live in
   `tools/icons.json`; after every push download the raw file and compare it with the local one. The build refuses wrong hashes.
 - The GitHub tools available in some sessions push text only, in small calls (large calls get cut off). Verify every push with the raw URL.
+- Chromium switches an unpacked extension off when it reloads while Developer mode is off (disable reason
+  `unsupportedDeveloperExtension`). Real users have it on; a test profile must enable it
+  (`chrome.developerPrivate.updateProfileConfiguration` on `chrome://extensions`) before testing self-reload.
 - Test browsers started with `--disable-extensions-except` need a warm-up (service worker alive for ~1.5 s) before the first navigation,
   otherwise the first page's video is missed. It is a test-harness effect, not an extension bug.
 - Direct files found through `<video src>` (DOM) and through `webRequest` are the same item; the minimum-size filter is applied when the
@@ -102,6 +105,8 @@ detection, settings effects (quality, folder, template, connections, speed limit
 pause/resume on both paths (browser download and engine) with a byte-identical result and a `Range` request on resume,
 thumbnails, options page, updater against a mock GitHub server (install, 304, update, damaged file, foreign manifest, wrong folder,
 `--force`, path traversal, vendor kept, low priority, uninstall), setup program built and run on Linux (silent, menu, repair, uninstall).
+Upgrade rehearsal from the 1.2.0 files with the 1.2.0 updater: it installs 1.3.0, replaces itself, and the extension loaded in
+headless Chromium reloads into 1.3.0 about a minute later.
 
 Not verified outside the CI self-test: Opera itself, real websites, `chrome.runtime.reload()` behaviour in Opera
 (if the extension stays off after an update there, switch it on in `opera://extensions` and note it here), that no window ever

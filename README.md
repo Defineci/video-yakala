@@ -75,7 +75,7 @@ Browsers do not allow outside programs to switch extensions on, so this one step
    | Edge | `edge://extensions` |
    | Brave | `brave://extensions` |
 
-2. Turn on **Developer mode** (a switch at the top right in Chrome, Edge and Brave; at the top right or in the left sidebar in Opera).
+2. Turn on **Developer mode** (a switch at the top right in Chrome, Edge and Brave; at the top right or in the left sidebar in Opera). **Leave it on:** without it the browser may switch the extension off, for example at the next automatic update.
 3. Click **Load unpacked**.
 4. Choose the folder that contains **`manifest.json`**:
    - setup program: `%LOCALAPPDATA%\VideoYakala\extension` (paste the path from your clipboard into the folder box)
@@ -181,7 +181,7 @@ The updater only ever writes files with the extensions `.js .json .html .css .pn
 |---|---|
 | The icon shows no arrow | Press **play** first; many sites load the video only then. Reload the page and try again. |
 | *"Manifest file is missing or unreadable"* | You chose the wrong folder. Pick the one that directly contains `manifest.json`. |
-| The extension is off after an update | Open the extensions page and switch it on, or press its reload button. |
+| The extension is off after an update | Open the extensions page, make sure **Developer mode** is still on, then switch the extension on or press its reload button. |
 | *"Disable developer mode extensions"* notice | Normal for unpacked extensions. Dismiss it. |
 | A download says it failed | Open the popup again for the reason. Common ones: the site's link expired (reload the page and retry), the site blocks downloads, or the disk is full. |
 | MP4 merging fails or never starts | The folder must contain `vendor\core\ffmpeg-core.wasm`. It is in the zip and the setup program; copy it from a fresh download if it is missing. |
