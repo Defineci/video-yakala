@@ -1,10 +1,14 @@
-// İndirme motoru: arayüzü yoktur. Pencere kapansa da burada çalışmaya devam eder.
+// Download engine. It has no interface and keeps working after the popup closes.
 import { getText, getBytes, request, delegateHeaders } from './lib/net.js';
 import { parseM3u8, pickAudio } from './lib/hls.js';
 import { parseMpd } from './lib/dash.js';
+import { fail } from './lib/util.js';
 
-const CONCURRENCY = 5;
-const MUX_LIMIT = 1.8e9; // tarayıcı içi birleştiricinin güvenli sınırı
+const MUX_LIMIT = 1.8e9; // largest size the in-browser muxer handles safely
+
+// Only the fallback tab (browsers without offscreen documents) shows this page. Offscreen documents have no
+// chrome.storage, so the translation is applied only when storage exists.
+if (chrome.storage?.local) import('./lib/i18n.js').then(async (i18n) => { await i18n.loadI18n(); i18n.applyI18n(); }).catch(() => {});
 
 const send = (msg) => chrome.runtime.sendMessage(msg);
 const sentRules = new Map();
@@ -20,7 +24,7 @@ const running = new Map();
 window.addEventListener('beforeunload', (e) => { if (running.size) e.preventDefault(); });
 
 const ready = (async () => {
-  // daha önce yarıda kalmış işlerin geçici dosyalarını sil
+  // remove temp files of jobs that were cut short earlier
   const dir = await (await navigator.storage.getDirectory()).getDirectoryHandle('jobs', { create: true });
   const names = [];
   for await (const name of dir.keys()) names.push(name);
@@ -34,7 +38,38 @@ chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
   if (msg.type === 'run') { run(msg.job); reply({ ok: true }); }
   if (msg.type === 'cancel') { running.get(msg.id)?.abort.abort(); reply({ ok: true }); }
   if (msg.type === 'stop') { running.get(msg.id)?.stop.abort(); reply({ ok: true }); }
+  if (msg.type === 'pause') { setPaused(running.get(msg.id), true); reply({ ok: true }); }
+  if (msg.type === 'resume') { setPaused(running.get(msg.id), false); reply({ ok: true }); }
 });
+
+/* ---------- pause, resume and speed limit ---------- */
+
+function setPaused(ctx, paused) {
+  if (!ctx || ctx.stats.live || ctx.paused === paused) return;
+  ctx.paused = paused;
+  if (!paused) wake(ctx);
+  ctx.report?.();
+}
+
+const wake = (ctx) => { for (const resume of ctx.waiters.splice(0)) resume(); };
+
+// Workers call this before starting more work: it waits while paused and throws once cancelled.
+async function checkpoint(ctx) {
+  while (ctx.paused && !ctx.abort.signal.aborted) await new Promise((resolve) => ctx.waiters.push(resolve));
+  ctx.abort.signal.throwIfAborted();
+}
+
+const lane = { next: 0 }; // shared by all downloads so the limit is global
+async function throttle(ctx, bytes) {
+  const rate = (ctx.job.speedLimit || 0) * 1e6;
+  if (!rate) return;
+  const now = Date.now();
+  lane.next = Math.max(lane.next, now) + bytes / rate * 1000;
+  const wait = lane.next - now - 1000; // a one second burst is fine
+  if (wait > 0) await sleep(ctx, wait);
+}
+
+/* ---------- one job ---------- */
 
 async function run(job) {
   if (running.has(job.id)) return;
@@ -42,33 +77,51 @@ async function run(job) {
     job,
     abort: new AbortController(),
     stop: new AbortController(),
-    stats: { bytes: 0, done: 0, total: 0, seconds: 0, live: false },
+    stats: { bytes: 0, done: 0, total: 0, seconds: 0, live: false, unit: job.kind === 'file' ? 'bytes' : 'parts' },
     keys: new Map(),
-    start: Date.now()
+    waiters: [],
+    paused: false,
+    active: 0,  // seconds spent downloading (pauses excluded)
+    speed: 0
   };
+  ctx.abort.signal.addEventListener('abort', () => wake(ctx));
   running.set(job.id, ctx);
   const update = (patch) => send({ type: 'job-update', id: job.id, patch }).catch(() => {});
-  const report = () => update({ ...ctx.stats, speed: ctx.stats.bytes / Math.max(1, (Date.now() - ctx.start) / 1000) });
-  const timer = setInterval(report, 400);
-  ctx.phase = async (patch) => { clearInterval(timer); await report(); await update(patch); };
+  let lastTick = Date.now(), lastBytes = 0;
+  const report = () => update({ ...ctx.stats, speed: ctx.speed, elapsed: ctx.active, paused: ctx.paused });
+  ctx.report = report;
+  const timer = setInterval(() => {
+    const now = Date.now();
+    const dt = Math.max(0.05, (now - lastTick) / 1000);
+    lastTick = now;
+    if (ctx.paused) ctx.speed = 0;
+    else {
+      ctx.active += dt;
+      const instant = (ctx.stats.bytes - lastBytes) / dt;
+      ctx.speed = ctx.speed ? ctx.speed * 0.6 + instant * 0.4 : instant;
+    }
+    lastBytes = ctx.stats.bytes;
+    report();
+  }, 400);
+  ctx.phase = async (patch) => { clearInterval(timer); ctx.paused = false; ctx.speed = 0; await report(); await update(patch); };
   ctx.note = (note) => update({ note });
   try {
     ctx.dir = await ready;
     if (job.kind === 'file') {
       const file = await tempFile(ctx, 'f', (out) => streamTo(ctx, out, job.url));
-      await ctx.phase({ state: 'saving', step: 'Kaydediliyor…' });
+      await ctx.phase({ state: 'saving', step: 'step_saving' });
       await save(ctx, file, `${job.name}.${job.ext}`);
     } else {
       await finish(ctx, job.kind === 'hls' ? await hls(ctx) : await dash(ctx));
     }
     clearInterval(timer);
-    await update({ state: 'done' });
+    await update({ state: 'done', paused: false });
   } catch (e) {
     clearInterval(timer);
     if (!ctx.abort.signal.aborted) {
       console.error(e);
       ctx.abort.abort();
-      await update({ state: 'error', error: e.name === 'QuotaExceededError' ? 'Diskte yeterli yer yok.' : e.message });
+      await update({ state: 'error', paused: false, error: e.name === 'QuotaExceededError' ? 'err_quota' : e.message, errorParams: e.params });
     }
   } finally {
     clearInterval(timer);
@@ -88,12 +141,14 @@ async function tempFile(ctx, name, fill) {
 
 const options = (ctx, extra) => ({ headers: ctx.job.headers, signal: ctx.abort.signal, ...extra });
 
-// Parçaları paralel indirir, dosyaya sırayla yazar.
-async function inOrder(items, load, write) {
+// Downloads parts in parallel and writes them to the file in order.
+async function inOrder(ctx, items, load, write) {
+  const width = Math.max(1, ctx.job.connections || 5);
   const queue = [];
   let i = 0;
   while (i < items.length || queue.length) {
-    while (i < items.length && queue.length < CONCURRENCY) {
+    while (i < items.length && queue.length < width) {
+      await checkpoint(ctx);
       const item = items[i++];
       const p = load(item);
       p.catch(() => {});
@@ -104,22 +159,53 @@ async function inOrder(items, load, write) {
   }
 }
 
-// Tek parça büyük dosyayı belleğe almadan diske akıtır.
+// Streams one big file to disk without holding it in memory. While paused the connection is closed;
+// on resume the download continues from the same byte (or skips ahead when the server ignores Range).
 async function streamTo(ctx, out, url) {
-  const res = await request(url, options(ctx));
+  let res = await request(url, options(ctx));
   const length = +res.headers.get('content-length') || 0;
+  const encoded = !!res.headers.get('content-encoding');
   ctx.stats.total += length;
-  const reader = res.body.getReader();
-  let got = 0;
+  let reader = res.body.getReader();
+  let got = 0, skip = 0, retries = 0;
+  const reopen = async () => {
+    await reader.cancel().catch(() => {});
+    await checkpoint(ctx);
+    res = await request(url, options(ctx, { from: got }));
+    skip = res.status === 206 ? 0 : got;
+    reader = res.body.getReader();
+  };
   for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    await out.write(value);
-    got += value.length;
-    ctx.stats.bytes += value.length;
-    if (length) ctx.stats.done += value.length;
+    if (ctx.paused) await reopen();
+    let chunk;
+    try { chunk = await reader.read(); }
+    catch (e) {
+      if (ctx.abort.signal.aborted || encoded || !length || ++retries > 3) throw e;
+      await sleep(ctx, 800 * retries);
+      await reopen();
+      continue;
+    }
+    if (chunk.done) {
+      if (length && got < length && !encoded) {
+        if (++retries > 3) throw fail('err_interrupted');
+        await reopen();
+        continue;
+      }
+      break;
+    }
+    let data = chunk.value;
+    if (skip) {
+      const drop = Math.min(skip, data.length);
+      skip -= drop;
+      data = data.subarray(drop);
+      if (!data.length) continue;
+    }
+    await out.write(data);
+    got += data.length;
+    ctx.stats.bytes += data.length;
+    if (length) ctx.stats.done += data.length;
+    await throttle(ctx, data.length);
   }
-  if (length && got < length && !res.headers.get('content-encoding')) throw new Error('Bağlantı yarıda kesildi');
 }
 
 /* ---------- HLS ---------- */
@@ -133,6 +219,7 @@ function keyFor(ctx, url) {
 
 async function part(ctx, p, seq) {
   let bytes = await getBytes(p.url, options(ctx, { range: p.range }));
+  await throttle(ctx, bytes.length);
   if (p.key) {
     let iv = new Uint8Array(16);
     if (p.key.iv) {
@@ -147,7 +234,7 @@ async function part(ctx, p, seq) {
 async function loadPlaylist(ctx, url) {
   const res = await getText(url, options(ctx));
   const pl = parseM3u8(res.text, res.url);
-  if (pl.drm) throw new Error('Bu video DRM korumalı, indirilemez.');
+  if (pl.drm) throw fail('err_drm');
   return pl;
 }
 
@@ -172,7 +259,7 @@ async function hlsTrack(ctx, url, first, name, countsTime) {
     const load = (seg) => part(ctx, seg, seg.seq);
     for (;;) {
       const fresh = pl ? pl.segments.filter((s) => s.seq > lastSeq) : [];
-      // aynı init parçasını paylaşan ardışık parçaları grupla
+      // group consecutive parts that share the same init segment
       for (let i = 0; i < fresh.length;) {
         const map = fresh[i].map;
         const mapId = map ? `${map.url}|${map.range}` : '';
@@ -183,7 +270,7 @@ async function hlsTrack(ctx, url, first, name, countsTime) {
           lastMap = mapId;
           ext = 'mp4';
         }
-        await inOrder(fresh.slice(i, j), load, write);
+        await inOrder(ctx, fresh.slice(i, j), load, write);
         wrote = true;
         i = j;
         if (ctx.stop.signal.aborted) return;
@@ -192,7 +279,7 @@ async function hlsTrack(ctx, url, first, name, countsTime) {
       if (pl && !pl.live) break;
       if (ctx.stop.signal.aborted || Date.now() - lastNew > 60000) break;
       await sleep(ctx, Math.max(1000, (pl?.target || 4) * 500));
-      if (ctx.abort.signal.aborted) throw new Error('İptal edildi');
+      if (ctx.abort.signal.aborted) throw fail('err_cancelled');
       if (ctx.stop.signal.aborted) break;
       try { pl = await loadPlaylist(ctx, url); failures = 0; }
       catch (e) {
@@ -200,7 +287,7 @@ async function hlsTrack(ctx, url, first, name, countsTime) {
         pl = null;
       }
     }
-    if (!wrote) throw new Error('İndirilecek parça bulunamadı');
+    if (!wrote) throw fail('err_noPart');
   });
   if (ext === 'ts') {
     const head = new Uint8Array(await file.slice(0, 3).arrayBuffer());
@@ -221,7 +308,7 @@ async function hls(ctx) {
     pl = await loadPlaylist(ctx, videoUrl);
     if (audioUrl) audioPl = await loadPlaylist(ctx, audioUrl);
   }
-  if (!pl.segments?.length) throw new Error('Listede video parçası yok');
+  if (!pl.segments?.length) throw fail('err_noSegments');
   stats.live = pl.live;
   stats.total = pl.live ? 0 : pl.segments.length + (audioPl?.segments.length || 0);
   const tracks = await Promise.all([
@@ -237,22 +324,27 @@ async function dash(ctx) {
   const { job, stats } = ctx;
   const res = await getText(job.url, options(ctx));
   const m = parseMpd(res.text, res.url);
-  if (m.drm) throw new Error('Bu video DRM korumalı, indirilemez.');
-  if (m.live) throw new Error('Canlı DASH yayınları henüz desteklenmiyor.');
-  if (m.periods > 1) ctx.note('Bu video birden çok bölümden oluşuyor; en uzun bölüm indiriliyor.');
+  if (m.drm) throw fail('err_drm');
+  if (m.live) throw fail('err_liveDash');
+  if (m.periods > 1) ctx.note('note_multiPeriod');
   const video = m.video[job.quality] || m.video[0];
   const audio = m.audio[0];
   const reps = [video, audio].filter(Boolean);
-  if (!reps.length) throw new Error('İndirilecek akış bulunamadı');
+  if (!reps.length) throw fail('err_noStream');
   stats.total = reps.reduce((n, r) => n + (r.segments[0]?.whole ? 0 : r.segments.length), 0);
+  stats.unit = reps.every((r) => r.segments[0]?.whole) ? 'bytes' : 'parts';
 
   const track = async (rep, name) => {
     if (!rep) return null;
-    if (!rep.segments.length) throw new Error('Bu DASH biçimi desteklenmiyor');
+    if (!rep.segments.length) throw fail('err_dashUnsupported');
     const file = await tempFile(ctx, name, async (out) => {
       if (rep.segments[0].whole) return streamTo(ctx, out, rep.segments[0].url);
-      await inOrder(rep.segments,
-        (s) => getBytes(s.url, options(ctx, { range: s.range })),
+      await inOrder(ctx, rep.segments,
+        async (s) => {
+          const bytes = await getBytes(s.url, options(ctx, { range: s.range }));
+          await throttle(ctx, bytes.length);
+          return bytes;
+        },
         async (_, bytes) => {
           await out.write(bytes);
           stats.bytes += bytes.length;
@@ -265,9 +357,9 @@ async function dash(ctx) {
   return { video: v || a, audio: v ? a : null, webm: reps.every((r) => r.webm) };
 }
 
-/* ---------- birleştirme ve kaydetme ---------- */
+/* ---------- merging and saving ---------- */
 
-// Aynı anda tek birleştirme yapılır; bellek taşmasın.
+// One merge at a time so memory does not run out.
 const mux = (ctx, tracks) => navigator.locks.request('mux', () => muxNow(ctx, tracks));
 
 async function muxNow(ctx, { video, audio, webm }) {
@@ -295,7 +387,7 @@ async function muxNow(ctx, { video, audio, webm }) {
     const code = await ff.exec(args);
     if (code !== 0) throw new Error(`ffmpeg ${code}: ${log.slice(-4).join(' ')}`);
     const data = await ff.readFile(`out.${ext}`);
-    if (!data.length) throw new Error('Boş çıktı');
+    if (!data.length) throw fail('err_emptyOutput');
     return { blob: new Blob([data], { type: `video/${ext}` }), ext };
   } finally {
     ctx.abort.signal.removeEventListener('abort', stop);
@@ -313,7 +405,7 @@ async function save(ctx, blob, filename) {
     for (;;) {
       const { state } = await send({ type: 'download-state', downloadId: res.downloadId });
       if (state === 'complete') return;
-      if (state !== 'in_progress') throw new Error('Dosya kaydedilemedi veya iptal edildi');
+      if (state !== 'in_progress') throw fail('err_saveFailed');
       await new Promise((r) => setTimeout(r, 500));
     }
   } finally {
@@ -324,7 +416,7 @@ async function save(ctx, blob, filename) {
 async function finish(ctx, tracks) {
   const { name } = ctx.job;
   const size = tracks.video.file.size + (tracks.audio?.file.size || 0);
-  await ctx.phase({ state: 'saving', step: 'Birleştiriliyor…' });
+  await ctx.phase({ state: 'saving', step: 'step_merging' });
   let result = null;
   if (size < MUX_LIMIT) {
     try { result = await mux(ctx, tracks); }
@@ -332,9 +424,7 @@ async function finish(ctx, tracks) {
   }
   ctx.abort.signal.throwIfAborted();
   if (result) return save(ctx, result.blob, `${name}.${result.ext}`);
-  await ctx.note(tracks.audio
-    ? 'Birleştirilemedi; görüntü ve ses ayrı dosyalar olarak kaydedildi.'
-    : 'MP4’e çevrilemedi; ham dosya olarak kaydedildi (VLC ile açılır).');
+  await ctx.note(tracks.audio ? 'note_separateTracks' : 'note_rawFile');
   await save(ctx, tracks.video.file, `${name}.${tracks.video.ext}`);
-  if (tracks.audio) await save(ctx, tracks.audio.file, `${name} (ses).${tracks.audio.ext === 'mp4' ? 'm4a' : tracks.audio.ext}`);
+  if (tracks.audio) await save(ctx, tracks.audio.file, `${name} (audio).${tracks.audio.ext === 'mp4' ? 'm4a' : tracks.audio.ext}`);
 }

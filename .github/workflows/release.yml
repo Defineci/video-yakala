@@ -1,0 +1,96 @@
+name: Release
+
+# Every push to main (except documentation) builds the download files and publishes them as release v<version>
+# (the version is the one in manifest.json). Raise it to publish a new version.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'LICENSE'
+      - '.gitignore'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Zip package
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: version
+        run: echo "version=$(node -p "require('./manifest.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Build the zip and the packed extension
+        run: node tools/build.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: |
+            dist/Video-Yakala.zip
+            dist/extension.pack
+          retention-days: 1
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          TAG="v$VERSION"
+          cat > release-notes.md <<NOTES
+          Video Yakala $VERSION - find and download the videos on the page you are watching (Opera, Chrome, Edge, Brave).
+
+          **Windows (easiest):** download \`Video-Yakala-Setup.exe\`, double-click it, then add the folder it shows to your browser (opera://extensions -> Developer mode -> Load unpacked). It also sets up hidden, low-priority automatic updates.
+          Windows may say "Windows protected your PC" because the program is not signed with a paid certificate: click **More info -> Run anyway**.
+
+          **Zip:** download \`Video-Yakala.zip\`, unpack it somewhere permanent and load the \`video-yakala\` folder in your browser. Optional: double-click \`Install.bat\` (needs Node.js) for automatic updates.
+
+          The setup program is attached after it passed a test on a real Windows machine; the test report is \`selftest-windows.txt\`.
+          Step-by-step guide with all options: https://github.com/${GITHUB_REPOSITORY}#install
+          NOTES
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/Video-Yakala.zip --clobber
+          else
+            gh release create "$TAG" dist/Video-Yakala.zip --title "Video Yakala $VERSION" --notes-file release-notes.md --latest
+          fi
+
+  setup-exe:
+    name: Windows setup program
+    needs: package
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v${{ needs.package.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Build the setup program
+        run: |
+          Get-ChildItem dist
+          node tools/make-sea.js
+      - name: Test it on this Windows machine
+        run: ./tools/selftest-windows.ps1 -Exe dist/Video-Yakala-Setup.exe -Zip dist/Video-Yakala.zip
+      - name: Attach the test report to the release
+        if: always()
+        run: |
+          if (Test-Path selftest-windows.txt) { gh release upload $env:TAG selftest-windows.txt --clobber }
+      - name: Attach the setup program to the release
+        run: gh release upload $env:TAG dist/Video-Yakala-Setup.exe --clobber

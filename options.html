@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Yakala</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body class="loading">
+<div class="page">
+  <header class="hero">
+    <img src="icons/icon128.png" alt="" class="logo">
+    <div>
+      <h1>Video Yakala</h1>
+      <p class="muted" data-i18n="opt_subtitle"></p>
+    </div>
+    <span id="saved" class="saved" role="status" aria-live="polite" data-i18n="opt_saved"></span>
+  </header>
+
+  <section class="panel">
+    <h2 data-i18n="opt_general"></h2>
+    <div class="setting">
+      <div class="label"><label for="language" data-i18n="opt_language"></label><p class="hint" data-i18n="opt_languageHint"></p></div>
+      <select id="language" data-setting="language">
+        <option value="auto" data-i18n="opt_auto"></option>
+        <option value="en">English</option>
+        <option value="tr">Türkçe</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="ru">Русский</option>
+      </select>
+    </div>
+    <div class="setting">
+      <div class="label"><label for="theme" data-i18n="opt_theme"></label></div>
+      <select id="theme" data-setting="theme">
+        <option value="auto" data-i18n="opt_themeAuto"></option>
+        <option value="light" data-i18n="opt_themeLight"></option>
+        <option value="dark" data-i18n="opt_themeDark"></option>
+      </select>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 data-i18n="opt_downloads"></h2>
+    <div class="setting">
+      <div class="label"><label for="quality" data-i18n="opt_quality"></label><p class="hint" data-i18n="opt_qualityHint"></p></div>
+      <select id="quality" data-setting="quality">
+        <option value="highest" data-i18n="opt_qHighest"></option>
+        <option value="2160">2160p (4K)</option>
+        <option value="1440">1440p</option>
+        <option value="1080">1080p</option>
+        <option value="720">720p</option>
+        <option value="480">480p</option>
+        <option value="360">360p</option>
+        <option value="lowest" data-i18n="opt_qLowest"></option>
+      </select>
+    </div>
+    <div class="setting">
+      <div class="label"><label for="saveAs" data-i18n="opt_saveAs"></label><p class="hint" data-i18n="opt_saveAsHint"></p></div>
+      <label class="switch"><input type="checkbox" id="saveAs" data-setting="saveAs"><span class="track"></span></label>
+    </div>
+    <div class="setting">
+      <div class="label"><label for="subfolder" data-i18n="opt_subfolder"></label><p class="hint" data-i18n="opt_subfolderHint"></p></div>
+      <input type="text" id="subfolder" data-setting="subfolder" maxlength="120" spellcheck="false" placeholder="Video Yakala">
+    </div>
+    <div class="setting">
+      <div class="label"><label for="template" data-i18n="opt_template"></label><p class="hint" data-i18n="opt_templateHint"></p></div>
+      <input type="text" id="template" data-setting="template" maxlength="120" spellcheck="false" placeholder="{title}">
+    </div>
+    <div class="setting">
+      <div class="label"><label for="addRes" data-i18n="opt_addRes"></label><p class="hint" data-i18n="opt_addResHint"></p></div>
+      <label class="switch"><input type="checkbox" id="addRes" data-setting="addRes"><span class="track"></span></label>
+    </div>
+    <p class="preview muted"><span data-i18n="opt_example"></span> <code id="example"></code></p>
+  </section>
+
+  <section class="panel">
+    <h2 data-i18n="opt_network"></h2>
+    <div class="setting">
+      <div class="label"><label for="connections" data-i18n="opt_connections"></label><p class="hint" data-i18n="opt_connectionsHint"></p></div>
+      <select id="connections" data-setting="connections">
+        <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+        <option value="5">5</option><option value="6">6</option><option value="8">8</option>
+      </select>
+    </div>
+    <div class="setting">
+      <div class="label"><label for="speedLimit" data-i18n="opt_speed"></label><p class="hint" data-i18n="opt_speedHint"></p></div>
+      <select id="speedLimit" data-setting="speedLimit">
+        <option value="0" data-i18n="opt_unlimited"></option>
+        <option value="0.5">0.5 MB/s</option><option value="1">1 MB/s</option><option value="2">2 MB/s</option>
+        <option value="5">5 MB/s</option><option value="10">10 MB/s</option><option value="20">20 MB/s</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 data-i18n="opt_detection"></h2>
+    <div class="setting">
+      <div class="label"><label for="minSize" data-i18n="opt_minSize"></label><p class="hint" data-i18n="opt_minSizeHint"></p></div>
+      <select id="minSize" data-setting="minSize">
+        <option value="0" data-i18n="opt_everything"></option>
+        <option value="0.1">100 KB</option><option value="0.5">500 KB</option><option value="1">1 MB</option>
+        <option value="5">5 MB</option><option value="10">10 MB</option>
+      </select>
+    </div>
+    <div class="setting">
+      <div class="label"><label for="badge" data-i18n="opt_badge"></label><p class="hint" data-i18n="opt_badgeHint"></p></div>
+      <label class="switch"><input type="checkbox" id="badge" data-setting="badge"><span class="track"></span></label>
+    </div>
+    <div class="setting">
+      <div class="label"><label for="notify" data-i18n="opt_notify"></label><p class="hint" data-i18n="opt_notifyHint"></p></div>
+      <label class="switch"><input type="checkbox" id="notify" data-setting="notify"><span class="track"></span></label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 data-i18n="opt_about"></h2>
+    <div class="setting">
+      <div class="label"><strong data-i18n="opt_version"></strong><p class="hint" id="autoState"></p></div>
+      <code id="version"></code>
+    </div>
+    <div class="setting">
+      <div class="label"><strong data-i18n="opt_updates"></strong><p class="hint" id="updateState" data-i18n="opt_updatesHint"></p></div>
+      <button id="check" data-i18n="opt_check"></button>
+    </div>
+    <div class="setting links">
+      <a id="repo" href="#" target="_blank" rel="noopener" data-i18n="opt_github"></a>
+      <a id="releases" href="#" target="_blank" rel="noopener" data-i18n="opt_download"></a>
+      <a id="issues" href="#" target="_blank" rel="noopener" data-i18n="opt_report"></a>
+    </div>
+    <p class="hint privacy" data-i18n="opt_privacy"></p>
+    <p class="hint" data-i18n="opt_legal"></p>
+  </section>
+
+  <footer class="bottom">
+    <button id="reset" class="link" data-i18n="opt_reset"></button>
+  </footer>
+</div>
+<script type="module" src="options.js"></script>
+</body>
+</html>

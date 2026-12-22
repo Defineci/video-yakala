@@ -1,0 +1,359 @@
+{
+  "extDescription": {
+    "message": "Açık sayfadaki videoları bulur, MP4 / HLS / DASH olarak indirir."
+  },
+  "popup_settings": {
+    "message": "Ayarlar"
+  },
+  "popup_askWhere": {
+    "message": "Kayıt yerini sor"
+  },
+  "popup_clear": {
+    "message": "Listeyi temizle"
+  },
+  "popup_count": {
+    "message": "Video: {n}"
+  },
+  "popup_default": {
+    "message": "Varsayılan"
+  },
+  "popup_reading": {
+    "message": "Okunuyor…"
+  },
+  "popup_single": {
+    "message": "Tek seçenek"
+  },
+  "popup_audioOnly": {
+    "message": "Yalnız ses"
+  },
+  "popup_quality": {
+    "message": "Kalite"
+  },
+  "popup_download": {
+    "message": "İndir"
+  },
+  "popup_record": {
+    "message": "Kaydet"
+  },
+  "popup_live": {
+    "message": "CANLI"
+  },
+  "popup_drm": {
+    "message": "DRM korumalı, indirilemez."
+  },
+  "popup_drmPage": {
+    "message": "Bu sayfada DRM korumalı bir oynatıcı var. Korumalı video indirilemez."
+  },
+  "popup_copyLink": {
+    "message": "Linki kopyala"
+  },
+  "popup_ytdlp": {
+    "message": "yt-dlp komutu"
+  },
+  "popup_copied": {
+    "message": "Kopyalandı"
+  },
+  "popup_listFailed": {
+    "message": "Yayın listesi okunamadı: {reason}"
+  },
+  "popup_youtube": {
+    "message": "Bu eklenti YouTube'u desteklemiyor."
+  },
+  "popup_emptyTitle": {
+    "message": "Henüz video bulunamadı"
+  },
+  "popup_emptyHint": {
+    "message": "Videoyu oynat. Görünmezse sayfayı yenileyip tekrar oynat."
+  },
+  "popup_others": {
+    "message": "Diğer indirmeler"
+  },
+  "popup_done": {
+    "message": "İndirildi"
+  },
+  "popup_show": {
+    "message": "Klasörde göster"
+  },
+  "popup_close": {
+    "message": "Kapat"
+  },
+  "popup_failed": {
+    "message": "İndirilemedi: {reason}"
+  },
+  "popup_stop": {
+    "message": "Durdur ve kaydet"
+  },
+  "popup_pause": {
+    "message": "Duraklat"
+  },
+  "popup_resume": {
+    "message": "Devam et"
+  },
+  "popup_paused": {
+    "message": "Duraklatıldı"
+  },
+  "popup_cancel": {
+    "message": "İptal"
+  },
+  "popup_recording": {
+    "message": "Kaydediliyor"
+  },
+  "popup_left": {
+    "message": "{time} kaldı"
+  },
+  "step_saving": {
+    "message": "Kaydediliyor…"
+  },
+  "step_merging": {
+    "message": "Birleştiriliyor…"
+  },
+  "note_multiPeriod": {
+    "message": "Bu video birden çok bölümden oluşuyor; en uzun bölüm indiriliyor."
+  },
+  "note_separateTracks": {
+    "message": "Birleştirilemedi; görüntü ve ses ayrı dosyalar olarak kaydedildi."
+  },
+  "note_rawFile": {
+    "message": "MP4'e çevrilemedi; ham dosya olarak kaydedildi (VLC ile açılır)."
+  },
+  "err_notHls": {
+    "message": "Geçerli bir HLS listesi değil"
+  },
+  "err_notDash": {
+    "message": "Geçerli bir DASH dosyası değil"
+  },
+  "err_dashEmpty": {
+    "message": "DASH dosyasında içerik yok"
+  },
+  "err_http": {
+    "message": "Sunucu {status} döndürdü"
+  },
+  "err_drm": {
+    "message": "Bu video DRM korumalı, indirilemez."
+  },
+  "err_liveDash": {
+    "message": "Canlı DASH yayınları henüz desteklenmiyor."
+  },
+  "err_noStream": {
+    "message": "İndirilecek akış bulunamadı"
+  },
+  "err_dashUnsupported": {
+    "message": "Bu DASH biçimi desteklenmiyor"
+  },
+  "err_noSegments": {
+    "message": "Listede video parçası yok"
+  },
+  "err_noPart": {
+    "message": "İndirilecek parça bulunamadı"
+  },
+  "err_cancelled": {
+    "message": "İptal edildi"
+  },
+  "err_interrupted": {
+    "message": "Bağlantı yarıda kesildi"
+  },
+  "err_quota": {
+    "message": "Diskte yeterli yer yok."
+  },
+  "err_emptyOutput": {
+    "message": "Birleştirilen dosya boş"
+  },
+  "err_saveFailed": {
+    "message": "Dosya kaydedilemedi veya kaydetme iptal edildi"
+  },
+  "err_engineStart": {
+    "message": "İndirme motoru başlatılamadı"
+  },
+  "err_interruptedDownload": {
+    "message": "İndirme yarıda kesildi"
+  },
+  "err_engineTabClosed": {
+    "message": "İndirme sekmesi kapatıldı"
+  },
+  "err_engineStopped": {
+    "message": "İndirme beklenmedik şekilde durdu"
+  },
+  "notify_done": {
+    "message": "İndirme tamamlandı"
+  },
+  "notify_failed": {
+    "message": "İndirme başarısız"
+  },
+  "engine_page": {
+    "message": "Video Yakala arka planda indiriyor. İş bitince bu sekme kendiliğinden kapanır."
+  },
+  "opt_title": {
+    "message": "Ayarlar"
+  },
+  "opt_subtitle": {
+    "message": "Bulunduğun sayfadaki videoları bul ve indir."
+  },
+  "opt_saved": {
+    "message": "Kaydedildi"
+  },
+  "opt_general": {
+    "message": "Genel"
+  },
+  "opt_language": {
+    "message": "Dil"
+  },
+  "opt_languageHint": {
+    "message": "Otomatik, tarayıcının dilini izler."
+  },
+  "opt_auto": {
+    "message": "Otomatik"
+  },
+  "opt_theme": {
+    "message": "Tema"
+  },
+  "opt_themeAuto": {
+    "message": "Sisteme uysun"
+  },
+  "opt_themeLight": {
+    "message": "Açık"
+  },
+  "opt_themeDark": {
+    "message": "Koyu"
+  },
+  "opt_downloads": {
+    "message": "İndirmeler"
+  },
+  "opt_quality": {
+    "message": "Tercih edilen kalite"
+  },
+  "opt_qualityHint": {
+    "message": "Kalite menüsünde önceden seçili gelir. O boyut yoksa en yakın düşük olan seçilir."
+  },
+  "opt_qHighest": {
+    "message": "En yüksek"
+  },
+  "opt_qLowest": {
+    "message": "En düşük"
+  },
+  "opt_saveAs": {
+    "message": "Kayıt yerini sor"
+  },
+  "opt_saveAsHint": {
+    "message": "Her dosya için kaydetme penceresini göster."
+  },
+  "opt_subfolder": {
+    "message": "Alt klasör"
+  },
+  "opt_subfolderHint": {
+    "message": "Tarayıcının indirme klasörünün içinde. Boş bırakırsan doğrudan oraya kaydedilir."
+  },
+  "opt_template": {
+    "message": "Dosya adı"
+  },
+  "opt_templateHint": {
+    "message": "{title} sayfa başlığı, {site} site adı, {date} bugünün tarihi yerine geçer."
+  },
+  "opt_addRes": {
+    "message": "Çözünürlüğü ada ekle"
+  },
+  "opt_addResHint": {
+    "message": "Yalnızca video birden çok kalitede geliyorsa, örneğin “(720p)”."
+  },
+  "opt_example": {
+    "message": "Örnek:"
+  },
+  "opt_network": {
+    "message": "Ağ"
+  },
+  "opt_connections": {
+    "message": "Paralel bağlantı"
+  },
+  "opt_connectionsHint": {
+    "message": "Aynı anda kaç parça indirileceği. Daha az bağlantı ağını daha az kullanır."
+  },
+  "opt_speed": {
+    "message": "Hız sınırı"
+  },
+  "opt_speedHint": {
+    "message": "İndirmenin tüm bağlantını doldurmasını önler; oyun oynarken veya görüşmedeyken işe yarar."
+  },
+  "opt_unlimited": {
+    "message": "Sınırsız"
+  },
+  "opt_detection": {
+    "message": "Algılama ve bildirimler"
+  },
+  "opt_minSize": {
+    "message": "Listelenecek en küçük dosya"
+  },
+  "opt_minSizeHint": {
+    "message": "Bu boyutun altındaki doğrudan dosyalar (tıklama, bildirim sesleri) yok sayılır."
+  },
+  "opt_everything": {
+    "message": "Hepsini göster"
+  },
+  "opt_badge": {
+    "message": "Araç çubuğu rozeti"
+  },
+  "opt_badgeHint": {
+    "message": "Video bulununca ok, indirirken ilerleme yüzdesi gösterir."
+  },
+  "opt_notify": {
+    "message": "Bildirimler"
+  },
+  "opt_notifyHint": {
+    "message": "İndirme bitince veya başarısız olunca haber ver."
+  },
+  "opt_about": {
+    "message": "Hakkında ve güncellemeler"
+  },
+  "opt_version": {
+    "message": "Sürüm"
+  },
+  "opt_autoOn": {
+    "message": "Otomatik güncelleme açık (yapı {build})."
+  },
+  "opt_autoOff": {
+    "message": "Otomatik güncelleme kapalı. Açmak için indirme sayfasındaki kurulum dosyasını çalıştır."
+  },
+  "opt_updates": {
+    "message": "Güncellemeleri denetle"
+  },
+  "opt_updatesHint": {
+    "message": "GitHub'a yalnızca düğmeye bastığında bakar."
+  },
+  "opt_check": {
+    "message": "Şimdi denetle"
+  },
+  "opt_checking": {
+    "message": "Denetleniyor…"
+  },
+  "opt_upToDate": {
+    "message": "En son sürümdesin."
+  },
+  "opt_newAuto": {
+    "message": "{version} sürümü çıktı. Yaklaşık bir saat içinde kendiliğinden kurulur."
+  },
+  "opt_newManual": {
+    "message": "{version} sürümü çıktı. Sürümler sayfasından indir."
+  },
+  "opt_checkFailed": {
+    "message": "GitHub'a ulaşılamadı. Sonra tekrar dene."
+  },
+  "opt_github": {
+    "message": "Proje sayfası"
+  },
+  "opt_download": {
+    "message": "İndirmeler"
+  },
+  "opt_report": {
+    "message": "Sorun bildir"
+  },
+  "opt_privacy": {
+    "message": "Her şey bilgisayarında çalışır. Eklenti yalnızca videosunu kaydettiğin sitelerle ve yukarıdaki düğmeye bastığında GitHub'la konuşur. Hiçbir şey toplanmaz."
+  },
+  "opt_legal": {
+    "message": "Yalnızca indirme hakkın olan videolarda kullan. DRM korumalı yayınlar ve YouTube desteklenmez."
+  },
+  "opt_reset": {
+    "message": "Tüm ayarları sıfırla"
+  },
+  "opt_resetConfirm": {
+    "message": "Tüm ayarlar varsayılana dönsün mü?"
+  }
+}

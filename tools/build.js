@@ -1,13 +1,15 @@
 #!/usr/bin/env node
-// Video-Yakala.zip paketini üretir: depodaki dosyalar + npm'deki ffmpeg.wasm + simgeler.
-// Kullanım: node tools/build.js        Çıktı: dist/Video-Yakala.zip
-// Gerekenler: Node 18+, npm, tar ve zip komutları (GitHub Actions ubuntu-latest'te hazır).
+// Builds the release files: the repository files + ffmpeg.wasm from npm + the icons.
+//   node tools/build.js      ->  dist/Video-Yakala.zip      (what people download and unpack)
+//                                dist/extension.pack        (the same files, packed for the Windows setup program)
+// Needs Node 18+, npm, and the tar and zip commands (all present on GitHub Actions ubuntu-latest).
 //
-// ffmpeg dosyalarının sha256 değerleri sabittir: paket, denenmiş dosyalarla birebir aynı değilse üretim durur.
+// The sha256 of every ffmpeg file is pinned: if a file differs from the tested one, nothing is built.
 'use strict';
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const zlib = require('zlib');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
@@ -43,9 +45,9 @@ const ICONS = {
   'icon128.png': '496e157661f8606f77f19e7b0365aedc2ac5634e138c8bb0f743d92d66014fd8'
 };
 
-// pakete girmeyenler: geliştirici dosyaları ve üretim çıktısı
+// not shipped: developer files and build output
 const SKIP_DIRS = new Set(['tools', 'dist', 'node_modules']);
-const SKIP_FILES = new Set(['README.md', 'NOTLAR.md']);
+const SKIP_FILES = new Set(['README.md', 'NOTES.md', 'LICENSE']);
 
 const sha256 = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
 const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, stdio: ['ignore', 'pipe', 'inherit'] }).toString().trim();
@@ -58,13 +60,38 @@ function copyRepo(from, to) {
     if (entry.isDirectory()) {
       if (!SKIP_DIRS.has(entry.name)) copyRepo(src, path.join(to, entry.name));
     } else if (!SKIP_FILES.has(entry.name)) {
-      fs.copyFileSync(src, path.join(to, entry.name));
+      if (/\.(bat|txt)$/i.test(entry.name)) {
+        // the repository keeps plain LF; Windows batch files and notes are shipped with CRLF
+        fs.writeFileSync(path.join(to, entry.name), fs.readFileSync(src, 'utf8').replace(/\r?\n/g, '\r\n'));
+      } else fs.copyFileSync(src, path.join(to, entry.name));
     }
   }
 }
 
+function files(dir, base = dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) files(full, base, out);
+    else out.push(path.relative(base, full).split(path.sep).join('/'));
+  }
+  return out.sort();
+}
+
+// pack = gzip( repeat: u16 name length, name, u32 size, bytes ). Read by tools/installer.js.
+function writePack(stage, file) {
+  const parts = [];
+  for (const rel of files(stage)) {
+    const name = Buffer.from(rel, 'utf8');
+    const data = fs.readFileSync(path.join(stage, ...rel.split('/')));
+    const head = Buffer.alloc(2); head.writeUInt16LE(name.length);
+    const size = Buffer.alloc(4); size.writeUInt32LE(data.length);
+    parts.push(head, name, size, data);
+  }
+  fs.writeFileSync(file, zlib.gzipSync(Buffer.concat(parts), { level: 9 }));
+}
+
 function put(stage, rel, data, expected) {
-  if (sha256(data) !== expected) throw new Error(`${rel}: sha256 beklenenden farklı, paket üretilmedi`);
+  if (sha256(data) !== expected) throw new Error(`${rel}: sha256 differs from the tested file, nothing was built`);
   const file = path.join(stage, ...rel.split('/'));
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, data);
@@ -74,6 +101,7 @@ function main() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vy-build-'));
   const stage = path.join(tmp, FOLDER);
   try {
+    run('node', [path.join(__dirname, 'check-i18n.js')], ROOT);
     copyRepo(ROOT, stage);
 
     for (const pkg of NPM) {
@@ -89,22 +117,25 @@ function main() {
     const icons = JSON.parse(fs.readFileSync(path.join(__dirname, 'icons.json'), 'utf8'));
     for (const [name, sha] of Object.entries(ICONS)) put(stage, `icons/${name}`, Buffer.from(icons[name], 'base64'), sha);
 
-    // manifest'in başvurduğu her dosya pakette olmalı
+    // every file the manifest points to must be in the package
     const manifest = JSON.parse(fs.readFileSync(path.join(stage, 'manifest.json'), 'utf8'));
     const needed = [
-      manifest.background.service_worker, manifest.action.default_popup,
+      manifest.background.service_worker, manifest.action.default_popup, manifest.options_ui.page,
+      `_locales/${manifest.default_locale}/messages.json`,
       ...Object.values(manifest.icons), ...Object.values(manifest.action.default_icon),
       ...manifest.content_scripts.flatMap((c) => c.js),
-      'engine.html', 'guncelle.js', 'Kur.bat', 'Kaldir.bat', 'OKUBENI.txt'
+      'engine.html', 'guncelle.js', 'ui.css', 'popup.css', 'options.css', 'Install.bat', 'Uninstall.bat', 'INSTALL.txt'
     ];
     const missing = needed.filter((f) => !fs.existsSync(path.join(stage, f)));
-    if (missing.length) throw new Error(`Pakette eksik dosya: ${missing.join(', ')}`);
+    if (missing.length) throw new Error(`Missing in the package: ${missing.join(', ')}`);
 
     fs.mkdirSync(DIST, { recursive: true });
     const out = path.join(DIST, 'Video-Yakala.zip');
     fs.rmSync(out, { force: true });
     run('zip', ['-qr', '-X', out, FOLDER], tmp);
-    console.log(`Hazır: ${out} (${(fs.statSync(out).size / 1e6).toFixed(1)} MB), sürüm ${manifest.version}`);
+    const pack = path.join(DIST, 'extension.pack');
+    writePack(stage, pack);
+    console.log(`Ready: ${out} (${(fs.statSync(out).size / 1e6).toFixed(1)} MB) and ${pack} (${(fs.statSync(pack).size / 1e6).toFixed(1)} MB), version ${manifest.version}`);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

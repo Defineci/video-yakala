@@ -1,0 +1,359 @@
+{
+  "extDescription": {
+    "message": "Finds the videos on the open page and saves them as MP4 / HLS / DASH."
+  },
+  "popup_settings": {
+    "message": "Settings"
+  },
+  "popup_askWhere": {
+    "message": "Ask where to save"
+  },
+  "popup_clear": {
+    "message": "Clear list"
+  },
+  "popup_count": {
+    "message": "Videos: {n}"
+  },
+  "popup_default": {
+    "message": "Default"
+  },
+  "popup_reading": {
+    "message": "Reading…"
+  },
+  "popup_single": {
+    "message": "Single option"
+  },
+  "popup_audioOnly": {
+    "message": "Audio only"
+  },
+  "popup_quality": {
+    "message": "Quality"
+  },
+  "popup_download": {
+    "message": "Download"
+  },
+  "popup_record": {
+    "message": "Record"
+  },
+  "popup_live": {
+    "message": "LIVE"
+  },
+  "popup_drm": {
+    "message": "DRM-protected, cannot be downloaded."
+  },
+  "popup_drmPage": {
+    "message": "This page uses a DRM-protected player. Protected video cannot be downloaded."
+  },
+  "popup_copyLink": {
+    "message": "Copy link"
+  },
+  "popup_ytdlp": {
+    "message": "yt-dlp command"
+  },
+  "popup_copied": {
+    "message": "Copied"
+  },
+  "popup_listFailed": {
+    "message": "Could not read the stream list: {reason}"
+  },
+  "popup_youtube": {
+    "message": "This extension does not support YouTube."
+  },
+  "popup_emptyTitle": {
+    "message": "No video found yet"
+  },
+  "popup_emptyHint": {
+    "message": "Play the video. If nothing shows up, reload the page and play it again."
+  },
+  "popup_others": {
+    "message": "Other downloads"
+  },
+  "popup_done": {
+    "message": "Downloaded"
+  },
+  "popup_show": {
+    "message": "Show in folder"
+  },
+  "popup_close": {
+    "message": "Dismiss"
+  },
+  "popup_failed": {
+    "message": "Download failed: {reason}"
+  },
+  "popup_stop": {
+    "message": "Stop and save"
+  },
+  "popup_pause": {
+    "message": "Pause"
+  },
+  "popup_resume": {
+    "message": "Resume"
+  },
+  "popup_paused": {
+    "message": "Paused"
+  },
+  "popup_cancel": {
+    "message": "Cancel"
+  },
+  "popup_recording": {
+    "message": "Recording"
+  },
+  "popup_left": {
+    "message": "{time} left"
+  },
+  "step_saving": {
+    "message": "Saving…"
+  },
+  "step_merging": {
+    "message": "Merging…"
+  },
+  "note_multiPeriod": {
+    "message": "This video has several parts; the longest one is being downloaded."
+  },
+  "note_separateTracks": {
+    "message": "Could not merge; video and audio were saved as separate files."
+  },
+  "note_rawFile": {
+    "message": "Could not convert to MP4; saved as a raw file (opens in VLC)."
+  },
+  "err_notHls": {
+    "message": "Not a valid HLS playlist"
+  },
+  "err_notDash": {
+    "message": "Not a valid DASH file"
+  },
+  "err_dashEmpty": {
+    "message": "The DASH file has no content"
+  },
+  "err_http": {
+    "message": "The server answered {status}"
+  },
+  "err_drm": {
+    "message": "This video is DRM-protected and cannot be downloaded."
+  },
+  "err_liveDash": {
+    "message": "Live DASH streams are not supported yet."
+  },
+  "err_noStream": {
+    "message": "No stream to download was found"
+  },
+  "err_dashUnsupported": {
+    "message": "This DASH format is not supported"
+  },
+  "err_noSegments": {
+    "message": "The playlist has no video segments"
+  },
+  "err_noPart": {
+    "message": "No segments to download were found"
+  },
+  "err_cancelled": {
+    "message": "Cancelled"
+  },
+  "err_interrupted": {
+    "message": "The connection was cut off"
+  },
+  "err_quota": {
+    "message": "Not enough disk space."
+  },
+  "err_emptyOutput": {
+    "message": "The merged file is empty"
+  },
+  "err_saveFailed": {
+    "message": "The file could not be saved, or saving was cancelled"
+  },
+  "err_engineStart": {
+    "message": "The download engine could not start"
+  },
+  "err_interruptedDownload": {
+    "message": "The download was interrupted"
+  },
+  "err_engineTabClosed": {
+    "message": "The download tab was closed"
+  },
+  "err_engineStopped": {
+    "message": "The download stopped unexpectedly"
+  },
+  "notify_done": {
+    "message": "Download complete"
+  },
+  "notify_failed": {
+    "message": "Download failed"
+  },
+  "engine_page": {
+    "message": "Video Yakala is downloading in the background. This tab closes by itself when the work is done."
+  },
+  "opt_title": {
+    "message": "Settings"
+  },
+  "opt_subtitle": {
+    "message": "Find and download videos from the page you are on."
+  },
+  "opt_saved": {
+    "message": "Saved"
+  },
+  "opt_general": {
+    "message": "General"
+  },
+  "opt_language": {
+    "message": "Language"
+  },
+  "opt_languageHint": {
+    "message": "Automatic follows your browser's language."
+  },
+  "opt_auto": {
+    "message": "Automatic"
+  },
+  "opt_theme": {
+    "message": "Theme"
+  },
+  "opt_themeAuto": {
+    "message": "Match system"
+  },
+  "opt_themeLight": {
+    "message": "Light"
+  },
+  "opt_themeDark": {
+    "message": "Dark"
+  },
+  "opt_downloads": {
+    "message": "Downloads"
+  },
+  "opt_quality": {
+    "message": "Preferred quality"
+  },
+  "opt_qualityHint": {
+    "message": "Preselected in the quality menu. If that size does not exist, the closest lower one is used."
+  },
+  "opt_qHighest": {
+    "message": "Highest available"
+  },
+  "opt_qLowest": {
+    "message": "Lowest available"
+  },
+  "opt_saveAs": {
+    "message": "Ask where to save"
+  },
+  "opt_saveAsHint": {
+    "message": "Show the save dialog for every file."
+  },
+  "opt_subfolder": {
+    "message": "Subfolder"
+  },
+  "opt_subfolderHint": {
+    "message": "Inside your browser's download folder. Leave empty to save directly there."
+  },
+  "opt_template": {
+    "message": "File name"
+  },
+  "opt_templateHint": {
+    "message": "Use {title} for the page title, {site} for the website and {date} for today's date."
+  },
+  "opt_addRes": {
+    "message": "Add the resolution to the name"
+  },
+  "opt_addResHint": {
+    "message": "Only when the video comes in several qualities, for example “(720p)”."
+  },
+  "opt_example": {
+    "message": "Example:"
+  },
+  "opt_network": {
+    "message": "Network"
+  },
+  "opt_connections": {
+    "message": "Parallel connections"
+  },
+  "opt_connectionsHint": {
+    "message": "How many segments are fetched at the same time. Fewer connections use less of your network."
+  },
+  "opt_speed": {
+    "message": "Speed limit"
+  },
+  "opt_speedHint": {
+    "message": "Keeps downloads from using your whole connection, for example while you game or take a call."
+  },
+  "opt_unlimited": {
+    "message": "Unlimited"
+  },
+  "opt_detection": {
+    "message": "Detection and alerts"
+  },
+  "opt_minSize": {
+    "message": "Smallest file to list"
+  },
+  "opt_minSizeHint": {
+    "message": "Direct files below this size (clicks, notification sounds) are ignored."
+  },
+  "opt_everything": {
+    "message": "Show everything"
+  },
+  "opt_badge": {
+    "message": "Toolbar badge"
+  },
+  "opt_badgeHint": {
+    "message": "Shows an arrow when a video is found and the progress while downloading."
+  },
+  "opt_notify": {
+    "message": "Notifications"
+  },
+  "opt_notifyHint": {
+    "message": "Tell me when a download finishes or fails."
+  },
+  "opt_about": {
+    "message": "About and updates"
+  },
+  "opt_version": {
+    "message": "Version"
+  },
+  "opt_autoOn": {
+    "message": "Automatic updates are on (build {build})."
+  },
+  "opt_autoOff": {
+    "message": "Automatic updates are off. Run the installer from the download page to turn them on."
+  },
+  "opt_updates": {
+    "message": "Check for updates"
+  },
+  "opt_updatesHint": {
+    "message": "Looks at GitHub only when you press the button."
+  },
+  "opt_check": {
+    "message": "Check now"
+  },
+  "opt_checking": {
+    "message": "Checking…"
+  },
+  "opt_upToDate": {
+    "message": "You have the latest version."
+  },
+  "opt_newAuto": {
+    "message": "Version {version} is available. It installs by itself within about an hour."
+  },
+  "opt_newManual": {
+    "message": "Version {version} is available. Download it from the releases page."
+  },
+  "opt_checkFailed": {
+    "message": "Could not reach GitHub. Try again later."
+  },
+  "opt_github": {
+    "message": "Project page"
+  },
+  "opt_download": {
+    "message": "Downloads"
+  },
+  "opt_report": {
+    "message": "Report a problem"
+  },
+  "opt_privacy": {
+    "message": "Everything runs on your computer. The extension talks only to the websites whose videos you save and, when you press the button above, to GitHub. Nothing is collected."
+  },
+  "opt_legal": {
+    "message": "Use it only for videos you have the right to download. DRM-protected streams and YouTube are not supported."
+  },
+  "opt_reset": {
+    "message": "Reset all settings"
+  },
+  "opt_resetConfirm": {
+    "message": "Reset all settings to their defaults?"
+  }
+}

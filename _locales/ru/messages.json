@@ -1,0 +1,359 @@
+{
+  "extDescription": {
+    "message": "Находит видео на открытой странице и скачивает их в форматах MP4 / HLS / DASH."
+  },
+  "popup_settings": {
+    "message": "Настройки"
+  },
+  "popup_askWhere": {
+    "message": "Спрашивать, куда сохранить"
+  },
+  "popup_clear": {
+    "message": "Очистить список"
+  },
+  "popup_count": {
+    "message": "Видео: {n}"
+  },
+  "popup_default": {
+    "message": "По умолчанию"
+  },
+  "popup_reading": {
+    "message": "Чтение…"
+  },
+  "popup_single": {
+    "message": "Единственный вариант"
+  },
+  "popup_audioOnly": {
+    "message": "Только аудио"
+  },
+  "popup_quality": {
+    "message": "Качество"
+  },
+  "popup_download": {
+    "message": "Скачать"
+  },
+  "popup_record": {
+    "message": "Записать"
+  },
+  "popup_live": {
+    "message": "ПРЯМОЙ ЭФИР"
+  },
+  "popup_drm": {
+    "message": "Защищено DRM, скачать нельзя."
+  },
+  "popup_drmPage": {
+    "message": "На этой странице используется плеер с защитой DRM. Защищённое видео скачать нельзя."
+  },
+  "popup_copyLink": {
+    "message": "Копировать ссылку"
+  },
+  "popup_ytdlp": {
+    "message": "Команда yt-dlp"
+  },
+  "popup_copied": {
+    "message": "Скопировано"
+  },
+  "popup_listFailed": {
+    "message": "Не удалось прочитать список потока: {reason}"
+  },
+  "popup_youtube": {
+    "message": "Это расширение не поддерживает YouTube."
+  },
+  "popup_emptyTitle": {
+    "message": "Видео пока не найдено"
+  },
+  "popup_emptyHint": {
+    "message": "Запустите воспроизведение. Если ничего не появилось, обновите страницу и запустите видео снова."
+  },
+  "popup_others": {
+    "message": "Другие загрузки"
+  },
+  "popup_done": {
+    "message": "Скачано"
+  },
+  "popup_show": {
+    "message": "Показать в папке"
+  },
+  "popup_close": {
+    "message": "Закрыть"
+  },
+  "popup_failed": {
+    "message": "Не удалось скачать: {reason}"
+  },
+  "popup_stop": {
+    "message": "Остановить и сохранить"
+  },
+  "popup_pause": {
+    "message": "Пауза"
+  },
+  "popup_resume": {
+    "message": "Продолжить"
+  },
+  "popup_paused": {
+    "message": "На паузе"
+  },
+  "popup_cancel": {
+    "message": "Отмена"
+  },
+  "popup_recording": {
+    "message": "Запись"
+  },
+  "popup_left": {
+    "message": "осталось {time}"
+  },
+  "step_saving": {
+    "message": "Сохранение…"
+  },
+  "step_merging": {
+    "message": "Объединение…"
+  },
+  "note_multiPeriod": {
+    "message": "Видео состоит из нескольких частей; скачивается самая длинная."
+  },
+  "note_separateTracks": {
+    "message": "Не удалось объединить; видео и звук сохранены отдельными файлами."
+  },
+  "note_rawFile": {
+    "message": "Не удалось преобразовать в MP4; сохранено как исходный файл (открывается в VLC)."
+  },
+  "err_notHls": {
+    "message": "Это не корректный плейлист HLS"
+  },
+  "err_notDash": {
+    "message": "Это не корректный файл DASH"
+  },
+  "err_dashEmpty": {
+    "message": "В файле DASH нет содержимого"
+  },
+  "err_http": {
+    "message": "Сервер ответил кодом {status}"
+  },
+  "err_drm": {
+    "message": "Это видео защищено DRM, скачать его нельзя."
+  },
+  "err_liveDash": {
+    "message": "Прямые трансляции DASH пока не поддерживаются."
+  },
+  "err_noStream": {
+    "message": "Не найден поток для скачивания"
+  },
+  "err_dashUnsupported": {
+    "message": "Этот формат DASH не поддерживается"
+  },
+  "err_noSegments": {
+    "message": "В плейлисте нет видеосегментов"
+  },
+  "err_noPart": {
+    "message": "Не найдены сегменты для скачивания"
+  },
+  "err_cancelled": {
+    "message": "Отменено"
+  },
+  "err_interrupted": {
+    "message": "Соединение прервано"
+  },
+  "err_quota": {
+    "message": "Недостаточно места на диске."
+  },
+  "err_emptyOutput": {
+    "message": "Объединённый файл пуст"
+  },
+  "err_saveFailed": {
+    "message": "Не удалось сохранить файл, или сохранение было отменено"
+  },
+  "err_engineStart": {
+    "message": "Не удалось запустить загрузчик"
+  },
+  "err_interruptedDownload": {
+    "message": "Загрузка прервана"
+  },
+  "err_engineTabClosed": {
+    "message": "Вкладка загрузки была закрыта"
+  },
+  "err_engineStopped": {
+    "message": "Загрузка неожиданно остановилась"
+  },
+  "notify_done": {
+    "message": "Загрузка завершена"
+  },
+  "notify_failed": {
+    "message": "Ошибка загрузки"
+  },
+  "engine_page": {
+    "message": "Video Yakala скачивает файлы в фоне. Эта вкладка закроется сама, когда работа закончится."
+  },
+  "opt_title": {
+    "message": "Настройки"
+  },
+  "opt_subtitle": {
+    "message": "Находите и скачивайте видео со страницы, на которой вы находитесь."
+  },
+  "opt_saved": {
+    "message": "Сохранено"
+  },
+  "opt_general": {
+    "message": "Общие"
+  },
+  "opt_language": {
+    "message": "Язык"
+  },
+  "opt_languageHint": {
+    "message": "Автоматически — язык вашего браузера."
+  },
+  "opt_auto": {
+    "message": "Автоматически"
+  },
+  "opt_theme": {
+    "message": "Тема"
+  },
+  "opt_themeAuto": {
+    "message": "Как в системе"
+  },
+  "opt_themeLight": {
+    "message": "Светлая"
+  },
+  "opt_themeDark": {
+    "message": "Тёмная"
+  },
+  "opt_downloads": {
+    "message": "Загрузки"
+  },
+  "opt_quality": {
+    "message": "Предпочитаемое качество"
+  },
+  "opt_qualityHint": {
+    "message": "Выбрано заранее в меню качества. Если такого размера нет, берётся ближайший меньший."
+  },
+  "opt_qHighest": {
+    "message": "Наивысшее доступное"
+  },
+  "opt_qLowest": {
+    "message": "Наименьшее доступное"
+  },
+  "opt_saveAs": {
+    "message": "Спрашивать, куда сохранить"
+  },
+  "opt_saveAsHint": {
+    "message": "Показывать окно сохранения для каждого файла."
+  },
+  "opt_subfolder": {
+    "message": "Подпапка"
+  },
+  "opt_subfolderHint": {
+    "message": "Внутри папки загрузок браузера. Оставьте пустым, чтобы сохранять прямо в неё."
+  },
+  "opt_template": {
+    "message": "Имя файла"
+  },
+  "opt_templateHint": {
+    "message": "Используйте {title} для заголовка страницы, {site} для сайта и {date} для сегодняшней даты."
+  },
+  "opt_addRes": {
+    "message": "Добавлять разрешение к имени"
+  },
+  "opt_addResHint": {
+    "message": "Только если видео доступно в нескольких качествах, например «(720p)»."
+  },
+  "opt_example": {
+    "message": "Пример:"
+  },
+  "opt_network": {
+    "message": "Сеть"
+  },
+  "opt_connections": {
+    "message": "Параллельные соединения"
+  },
+  "opt_connectionsHint": {
+    "message": "Сколько сегментов скачивается одновременно. Чем меньше соединений, тем меньше нагрузка на сеть."
+  },
+  "opt_speed": {
+    "message": "Ограничение скорости"
+  },
+  "opt_speedHint": {
+    "message": "Не даёт загрузкам занять весь канал, например во время игры или звонка."
+  },
+  "opt_unlimited": {
+    "message": "Без ограничений"
+  },
+  "opt_detection": {
+    "message": "Обнаружение и уведомления"
+  },
+  "opt_minSize": {
+    "message": "Наименьший файл в списке"
+  },
+  "opt_minSizeHint": {
+    "message": "Прямые файлы меньше этого размера (щелчки, звуки уведомлений) игнорируются."
+  },
+  "opt_everything": {
+    "message": "Показывать всё"
+  },
+  "opt_badge": {
+    "message": "Значок на панели инструментов"
+  },
+  "opt_badgeHint": {
+    "message": "Показывает стрелку, когда найдено видео, и ход загрузки во время скачивания."
+  },
+  "opt_notify": {
+    "message": "Уведомления"
+  },
+  "opt_notifyHint": {
+    "message": "Сообщать, когда загрузка завершилась или не удалась."
+  },
+  "opt_about": {
+    "message": "О расширении и обновления"
+  },
+  "opt_version": {
+    "message": "Версия"
+  },
+  "opt_autoOn": {
+    "message": "Автоматические обновления включены (сборка {build})."
+  },
+  "opt_autoOff": {
+    "message": "Автоматические обновления выключены. Чтобы включить их, запустите установщик со страницы загрузки."
+  },
+  "opt_updates": {
+    "message": "Проверка обновлений"
+  },
+  "opt_updatesHint": {
+    "message": "Обращается к GitHub только при нажатии кнопки."
+  },
+  "opt_check": {
+    "message": "Проверить сейчас"
+  },
+  "opt_checking": {
+    "message": "Проверка…"
+  },
+  "opt_upToDate": {
+    "message": "У вас последняя версия."
+  },
+  "opt_newAuto": {
+    "message": "Доступна версия {version}. Она установится сама примерно в течение часа."
+  },
+  "opt_newManual": {
+    "message": "Доступна версия {version}. Скачайте её на странице релизов."
+  },
+  "opt_checkFailed": {
+    "message": "Не удалось связаться с GitHub. Попробуйте позже."
+  },
+  "opt_github": {
+    "message": "Страница проекта"
+  },
+  "opt_download": {
+    "message": "Загрузки"
+  },
+  "opt_report": {
+    "message": "Сообщить о проблеме"
+  },
+  "opt_privacy": {
+    "message": "Всё работает на вашем компьютере. Расширение обращается только к сайтам, видео с которых вы сохраняете, и к GitHub — когда вы нажимаете кнопку выше. Ничего не собирается."
+  },
+  "opt_legal": {
+    "message": "Используйте только для видео, которые вам разрешено скачивать. Потоки с защитой DRM и YouTube не поддерживаются."
+  },
+  "opt_reset": {
+    "message": "Сбросить все настройки"
+  },
+  "opt_resetConfirm": {
+    "message": "Вернуть все настройки к значениям по умолчанию?"
+  }
+}

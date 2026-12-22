@@ -1,0 +1,359 @@
+{
+  "extDescription": {
+    "message": "Encuentra los vídeos de la página abierta y los descarga como MP4 / HLS / DASH."
+  },
+  "popup_settings": {
+    "message": "Ajustes"
+  },
+  "popup_askWhere": {
+    "message": "Preguntar dónde guardar"
+  },
+  "popup_clear": {
+    "message": "Vaciar lista"
+  },
+  "popup_count": {
+    "message": "Vídeos: {n}"
+  },
+  "popup_default": {
+    "message": "Predeterminada"
+  },
+  "popup_reading": {
+    "message": "Leyendo…"
+  },
+  "popup_single": {
+    "message": "Única opción"
+  },
+  "popup_audioOnly": {
+    "message": "Solo audio"
+  },
+  "popup_quality": {
+    "message": "Calidad"
+  },
+  "popup_download": {
+    "message": "Descargar"
+  },
+  "popup_record": {
+    "message": "Grabar"
+  },
+  "popup_live": {
+    "message": "EN VIVO"
+  },
+  "popup_drm": {
+    "message": "Protegido con DRM, no se puede descargar."
+  },
+  "popup_drmPage": {
+    "message": "Esta página usa un reproductor protegido con DRM. Los vídeos protegidos no se pueden descargar."
+  },
+  "popup_copyLink": {
+    "message": "Copiar enlace"
+  },
+  "popup_ytdlp": {
+    "message": "Comando yt-dlp"
+  },
+  "popup_copied": {
+    "message": "Copiado"
+  },
+  "popup_listFailed": {
+    "message": "No se pudo leer la lista de la emisión: {reason}"
+  },
+  "popup_youtube": {
+    "message": "Esta extensión no es compatible con YouTube."
+  },
+  "popup_emptyTitle": {
+    "message": "Todavía no se ha encontrado ningún vídeo"
+  },
+  "popup_emptyHint": {
+    "message": "Reproduce el vídeo. Si no aparece nada, recarga la página y vuelve a reproducirlo."
+  },
+  "popup_others": {
+    "message": "Otras descargas"
+  },
+  "popup_done": {
+    "message": "Descargado"
+  },
+  "popup_show": {
+    "message": "Mostrar en la carpeta"
+  },
+  "popup_close": {
+    "message": "Cerrar"
+  },
+  "popup_failed": {
+    "message": "Error en la descarga: {reason}"
+  },
+  "popup_stop": {
+    "message": "Detener y guardar"
+  },
+  "popup_pause": {
+    "message": "Pausar"
+  },
+  "popup_resume": {
+    "message": "Reanudar"
+  },
+  "popup_paused": {
+    "message": "En pausa"
+  },
+  "popup_cancel": {
+    "message": "Cancelar"
+  },
+  "popup_recording": {
+    "message": "Grabando"
+  },
+  "popup_left": {
+    "message": "quedan {time}"
+  },
+  "step_saving": {
+    "message": "Guardando…"
+  },
+  "step_merging": {
+    "message": "Combinando…"
+  },
+  "note_multiPeriod": {
+    "message": "Este vídeo tiene varias partes; se está descargando la más larga."
+  },
+  "note_separateTracks": {
+    "message": "No se pudo combinar; el vídeo y el audio se guardaron como archivos separados."
+  },
+  "note_rawFile": {
+    "message": "No se pudo convertir a MP4; se guardó como archivo sin procesar (se abre con VLC)."
+  },
+  "err_notHls": {
+    "message": "No es una lista HLS válida"
+  },
+  "err_notDash": {
+    "message": "No es un archivo DASH válido"
+  },
+  "err_dashEmpty": {
+    "message": "El archivo DASH no tiene contenido"
+  },
+  "err_http": {
+    "message": "El servidor respondió {status}"
+  },
+  "err_drm": {
+    "message": "Este vídeo está protegido con DRM y no se puede descargar."
+  },
+  "err_liveDash": {
+    "message": "Las emisiones DASH en directo aún no son compatibles."
+  },
+  "err_noStream": {
+    "message": "No se encontró ninguna emisión para descargar"
+  },
+  "err_dashUnsupported": {
+    "message": "Este formato DASH no es compatible"
+  },
+  "err_noSegments": {
+    "message": "La lista no tiene segmentos de vídeo"
+  },
+  "err_noPart": {
+    "message": "No se encontraron segmentos para descargar"
+  },
+  "err_cancelled": {
+    "message": "Cancelado"
+  },
+  "err_interrupted": {
+    "message": "Se cortó la conexión"
+  },
+  "err_quota": {
+    "message": "No hay espacio suficiente en el disco."
+  },
+  "err_emptyOutput": {
+    "message": "El archivo combinado está vacío"
+  },
+  "err_saveFailed": {
+    "message": "No se pudo guardar el archivo o se canceló el guardado"
+  },
+  "err_engineStart": {
+    "message": "No se pudo iniciar el motor de descargas"
+  },
+  "err_interruptedDownload": {
+    "message": "La descarga se interrumpió"
+  },
+  "err_engineTabClosed": {
+    "message": "Se cerró la pestaña de descarga"
+  },
+  "err_engineStopped": {
+    "message": "La descarga se detuvo inesperadamente"
+  },
+  "notify_done": {
+    "message": "Descarga completada"
+  },
+  "notify_failed": {
+    "message": "Error en la descarga"
+  },
+  "engine_page": {
+    "message": "Video Yakala está descargando en segundo plano. Esta pestaña se cierra sola cuando termine."
+  },
+  "opt_title": {
+    "message": "Ajustes"
+  },
+  "opt_subtitle": {
+    "message": "Encuentra y descarga los vídeos de la página en la que estás."
+  },
+  "opt_saved": {
+    "message": "Guardado"
+  },
+  "opt_general": {
+    "message": "General"
+  },
+  "opt_language": {
+    "message": "Idioma"
+  },
+  "opt_languageHint": {
+    "message": "Automático sigue el idioma de tu navegador."
+  },
+  "opt_auto": {
+    "message": "Automático"
+  },
+  "opt_theme": {
+    "message": "Tema"
+  },
+  "opt_themeAuto": {
+    "message": "Igual que el sistema"
+  },
+  "opt_themeLight": {
+    "message": "Claro"
+  },
+  "opt_themeDark": {
+    "message": "Oscuro"
+  },
+  "opt_downloads": {
+    "message": "Descargas"
+  },
+  "opt_quality": {
+    "message": "Calidad preferida"
+  },
+  "opt_qualityHint": {
+    "message": "Aparece preseleccionada en el menú de calidad. Si ese tamaño no existe, se usa el inferior más cercano."
+  },
+  "opt_qHighest": {
+    "message": "La más alta disponible"
+  },
+  "opt_qLowest": {
+    "message": "La más baja disponible"
+  },
+  "opt_saveAs": {
+    "message": "Preguntar dónde guardar"
+  },
+  "opt_saveAsHint": {
+    "message": "Mostrar el cuadro de guardado en cada archivo."
+  },
+  "opt_subfolder": {
+    "message": "Subcarpeta"
+  },
+  "opt_subfolderHint": {
+    "message": "Dentro de la carpeta de descargas del navegador. Déjalo vacío para guardar directamente allí."
+  },
+  "opt_template": {
+    "message": "Nombre del archivo"
+  },
+  "opt_templateHint": {
+    "message": "Usa {title} para el título de la página, {site} para el sitio web y {date} para la fecha de hoy."
+  },
+  "opt_addRes": {
+    "message": "Añadir la resolución al nombre"
+  },
+  "opt_addResHint": {
+    "message": "Solo cuando el vídeo está disponible en varias calidades, por ejemplo «(720p)»."
+  },
+  "opt_example": {
+    "message": "Ejemplo:"
+  },
+  "opt_network": {
+    "message": "Red"
+  },
+  "opt_connections": {
+    "message": "Conexiones en paralelo"
+  },
+  "opt_connectionsHint": {
+    "message": "Cuántos segmentos se descargan a la vez. Menos conexiones usan menos tu red."
+  },
+  "opt_speed": {
+    "message": "Límite de velocidad"
+  },
+  "opt_speedHint": {
+    "message": "Evita que las descargas ocupen toda tu conexión, por ejemplo mientras juegas o estás en una llamada."
+  },
+  "opt_unlimited": {
+    "message": "Sin límite"
+  },
+  "opt_detection": {
+    "message": "Detección y avisos"
+  },
+  "opt_minSize": {
+    "message": "Archivo más pequeño que se muestra"
+  },
+  "opt_minSizeHint": {
+    "message": "Se ignoran los archivos directos por debajo de este tamaño (clics, sonidos de notificación)."
+  },
+  "opt_everything": {
+    "message": "Mostrar todo"
+  },
+  "opt_badge": {
+    "message": "Insignia de la barra de herramientas"
+  },
+  "opt_badgeHint": {
+    "message": "Muestra una flecha cuando se encuentra un vídeo y el progreso durante la descarga."
+  },
+  "opt_notify": {
+    "message": "Notificaciones"
+  },
+  "opt_notifyHint": {
+    "message": "Avisarme cuando una descarga termine o falle."
+  },
+  "opt_about": {
+    "message": "Acerca de y actualizaciones"
+  },
+  "opt_version": {
+    "message": "Versión"
+  },
+  "opt_autoOn": {
+    "message": "Las actualizaciones automáticas están activadas (compilación {build})."
+  },
+  "opt_autoOff": {
+    "message": "Las actualizaciones automáticas están desactivadas. Ejecuta el instalador de la página de descargas para activarlas."
+  },
+  "opt_updates": {
+    "message": "Buscar actualizaciones"
+  },
+  "opt_updatesHint": {
+    "message": "Consulta GitHub solo cuando pulsas el botón."
+  },
+  "opt_check": {
+    "message": "Comprobar ahora"
+  },
+  "opt_checking": {
+    "message": "Comprobando…"
+  },
+  "opt_upToDate": {
+    "message": "Tienes la última versión."
+  },
+  "opt_newAuto": {
+    "message": "Está disponible la versión {version}. Se instalará sola en aproximadamente una hora."
+  },
+  "opt_newManual": {
+    "message": "Está disponible la versión {version}. Descárgala desde la página de versiones."
+  },
+  "opt_checkFailed": {
+    "message": "No se pudo conectar con GitHub. Inténtalo más tarde."
+  },
+  "opt_github": {
+    "message": "Página del proyecto"
+  },
+  "opt_download": {
+    "message": "Descargas"
+  },
+  "opt_report": {
+    "message": "Informar de un problema"
+  },
+  "opt_privacy": {
+    "message": "Todo funciona en tu ordenador. La extensión solo se comunica con los sitios web cuyos vídeos guardas y, cuando pulsas el botón de arriba, con GitHub. No se recopila nada."
+  },
+  "opt_legal": {
+    "message": "Úsala solo con vídeos que tengas derecho a descargar. Las emisiones con DRM y YouTube no son compatibles."
+  },
+  "opt_reset": {
+    "message": "Restablecer todos los ajustes"
+  },
+  "opt_resetConfirm": {
+    "message": "¿Restablecer todos los ajustes a sus valores predeterminados?"
+  }
+}

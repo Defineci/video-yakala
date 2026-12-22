@@ -1,37 +1,26 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Video Yakala</title>
 <link rel="stylesheet" href="ui.css">
-<style>
-  body { width:420px; }
-  header, footer { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; }
-  header strong { font-size:14px; }
-  main { max-height:460px; overflow-y:auto; padding:0 12px; }
-  .title { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .meta { margin:2px 0 8px; font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .tag { display:inline-block; border:1px solid var(--line); border-radius:4px; padding:0 5px; margin-right:6px; font-size:11px; font-weight:600; }
-  .row { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
-  select { max-width:190px; }
-  select:disabled { opacity:.8; cursor:default; }
-  .job { margin-top:8px; }
-  .job progress { width:100%; height:8px; accent-color:var(--accent); }
-  .job .jobtext { font-size:12px; margin-bottom:6px; }
-  .job .ok { color:var(--accent); font-weight:600; margin-bottom:6px; }
-  .section { margin:12px 2px 6px; font-size:12px; }
-  .links { gap:10px; margin-top:2px; }
-  .links button { padding:3px 0; font-size:12px; }
-  .empty { padding:18px 4px 22px; text-align:center; }
-  footer { border-top:1px solid var(--line); }
-</style>
+<link rel="stylesheet" href="popup.css">
 </head>
-<body>
-<header><strong>Video Yakala</strong><span id="count" class="muted"></span></header>
+<body class="loading">
+<header class="top">
+  <img class="logo" src="icons/icon48.png" alt="">
+  <div class="brand">
+    <strong>Video Yakala</strong>
+    <span id="count" class="muted"></span>
+  </div>
+  <button class="icon" id="settings" data-i18n-title="popup_settings" data-i18n-aria="popup_settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+</header>
 <main id="list"></main>
 <footer>
-  <label class="row muted"><input type="checkbox" id="saveAs"> Kayıt yerini sor</label>
-  <button class="link" id="clear">Listeyi temizle</button>
+  <label class="switch"><input type="checkbox" id="saveAs"><span class="track"></span><span class="muted" data-i18n="popup_askWhere"></span></label>
+  <button class="link" id="clear" data-i18n="popup_clear"></button>
 </footer>
 <script type="module" src="popup.js"></script>
 </body>
