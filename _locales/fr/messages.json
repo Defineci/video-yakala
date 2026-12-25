@@ -315,7 +315,7 @@
     "message": "Rechercher des mises à jour"
   },
   "opt_updatesHint": {
-    "message": "Consulte GitHub uniquement quand vous appuyez sur le bouton."
+    "message": "Vérifier tout de suite, sans attendre."
   },
   "opt_check": {
     "message": "Vérifier maintenant"
@@ -335,6 +335,18 @@
   "opt_checkFailed": {
     "message": "Impossible de joindre GitHub. Réessayez plus tard."
   },
+  "opt_autoCheck": {
+    "message": "Rechercher automatiquement les nouvelles versions"
+  },
+  "opt_autoCheckHint": {
+    "message": "Consulte GitHub une fois par heure. Un point rouge sur le bouton des réglages signale une nouveauté."
+  },
+  "opt_updated": {
+    "message": "Mis à jour vers la version {version}."
+  },
+  "opt_whatsNew": {
+    "message": "Nouveautés"
+  },
   "opt_github": {
     "message": "Page du projet"
   },
@@ -345,7 +357,7 @@
     "message": "Signaler un problème"
   },
   "opt_privacy": {
-    "message": "Tout fonctionne sur votre ordinateur. L'extension ne communique qu'avec les sites dont vous enregistrez les vidéos et, quand vous appuyez sur le bouton ci-dessus, avec GitHub. Aucune donnée n'est collectée."
+    "message": "Tout fonctionne sur votre ordinateur. L'extension ne communique qu'avec les sites dont vous enregistrez les vidéos et avec GitHub, pour chercher les nouvelles versions (désactivable ci-dessus). Aucune donnée n'est collectée."
   },
   "opt_legal": {
     "message": "À utiliser uniquement pour des vidéos que vous avez le droit de télécharger. Les flux protégés par DRM et YouTube ne sont pas pris en charge."
