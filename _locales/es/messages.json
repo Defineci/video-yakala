@@ -315,7 +315,7 @@
     "message": "Buscar actualizaciones"
   },
   "opt_updatesHint": {
-    "message": "Consulta GitHub solo cuando pulsas el botón."
+    "message": "Comprueba ahora mismo, sin esperar."
   },
   "opt_check": {
     "message": "Comprobar ahora"
@@ -335,6 +335,18 @@
   "opt_checkFailed": {
     "message": "No se pudo conectar con GitHub. Inténtalo más tarde."
   },
+  "opt_autoCheck": {
+    "message": "Buscar versiones nuevas automáticamente"
+  },
+  "opt_autoCheckHint": {
+    "message": "Consulta GitHub una vez por hora. Un punto rojo en el botón de ajustes indica que hay novedades."
+  },
+  "opt_updated": {
+    "message": "Actualizado a la versión {version}."
+  },
+  "opt_whatsNew": {
+    "message": "Novedades"
+  },
   "opt_github": {
     "message": "Página del proyecto"
   },
@@ -345,7 +357,7 @@
     "message": "Informar de un problema"
   },
   "opt_privacy": {
-    "message": "Todo funciona en tu ordenador. La extensión solo se comunica con los sitios web cuyos vídeos guardas y, cuando pulsas el botón de arriba, con GitHub. No se recopila nada."
+    "message": "Todo funciona en tu ordenador. La extensión solo se comunica con los sitios web cuyos vídeos guardas y con GitHub, para buscar versiones nuevas (puedes desactivarlo arriba). No se recopila nada."
   },
   "opt_legal": {
     "message": "Úsala solo con vídeos que tengas derecho a descargar. Las emisiones con DRM y YouTube no son compatibles."
