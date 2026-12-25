@@ -315,7 +315,7 @@
     "message": "Güncellemeleri denetle"
   },
   "opt_updatesHint": {
-    "message": "GitHub'a yalnızca düğmeye bastığında bakar."
+    "message": "Beklemeden şimdi bak."
   },
   "opt_check": {
     "message": "Şimdi denetle"
@@ -335,6 +335,18 @@
   "opt_checkFailed": {
     "message": "GitHub'a ulaşılamadı. Sonra tekrar dene."
   },
+  "opt_autoCheck": {
+    "message": "Yeni sürümleri kendiliğinden denetle"
+  },
+  "opt_autoCheckHint": {
+    "message": "Saatte bir GitHub'a bakar. Yeni bir şey olduğunda ayarlar düğmesinde kırmızı nokta görünür."
+  },
+  "opt_updated": {
+    "message": "{version} sürümüne güncellendi."
+  },
+  "opt_whatsNew": {
+    "message": "Neler değişti"
+  },
   "opt_github": {
     "message": "Proje sayfası"
   },
@@ -345,7 +357,7 @@
     "message": "Sorun bildir"
   },
   "opt_privacy": {
-    "message": "Her şey bilgisayarında çalışır. Eklenti yalnızca videosunu kaydettiğin sitelerle ve yukarıdaki düğmeye bastığında GitHub'la konuşur. Hiçbir şey toplanmaz."
+    "message": "Her şey bilgisayarında çalışır. Eklenti yalnızca videosunu kaydettiğin sitelerle ve yeni sürüm var mı diye bakmak için GitHub'la konuşur (bunu yukarıdan kapatabilirsin). Hiçbir şey toplanmaz."
   },
   "opt_legal": {
     "message": "Yalnızca indirme hakkın olan videolarda kullan. DRM korumalı yayınlar ve YouTube desteklenmez."
