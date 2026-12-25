@@ -1,6 +1,6 @@
 # Video Yakala - working notes
 
-For whoever (human or AI assistant) continues this project. Last updated 2026-12-23, version 1.3.1.
+For whoever (human or AI assistant) continues this project. Last updated 2026-12-23, version 1.4.0.
 The repository is English-only.
 
 ## State
@@ -26,6 +26,7 @@ Cannot: YouTube, DRM (Widevine / FairPlay / SAMPLE-AES), live DASH, merging file
 | `popup.*`, `options.*`, `ui.css` | The interfaces. Texts come from `_locales` via `lib/i18n.js` |
 | `content.js` | Reports `<video>` elements, posters / `og:image`, DRM (`encrypted`) events |
 | `lib/settings.js` | Settings schema, defaults, `sanitize`, change events |
+| `lib/update.js`, `update-dot.js` | Looks for a newer version on GitHub (hourly, can be switched off), remembers it in `storage.local` under `updateState`; red dot on the popup's gear and a line on the settings page |
 | `lib/i18n.js` | Own layer over `_locales/<lang>/messages.json`: language `auto` or forced, `{placeholders}`, live switching. Service workers cannot use top-level `await`, so they call `await loadI18n()` inside handlers. Offscreen documents have no `chrome.storage`; `engine.js` translates only its fallback tab |
 | `lib/net.js`, `hls.js`, `dash.js`, `util.js`, `const.js` | Requests with retry and Referer/Origin rules, parsers, helpers, repository constants |
 | `guncelle.js` | Updater and `install` / `uninstall` commands (also a module: `require('./guncelle.js')`) |

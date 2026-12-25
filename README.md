@@ -12,6 +12,7 @@
 - **Settings page:** language, theme, preferred quality, folder, file names, parallel connections, speed limit and more.
 - **6 languages**, picked automatically from your browser: English, Türkçe, Deutsch, Español, Français, Русский.
 - **Automatic updates** (optional, Windows): a tiny hourly check that runs hidden and at low priority.
+- **Red dot when there is something new:** the extension looks for new versions itself and marks the settings button.
 - **No tracking.** Everything runs on your computer. See [Privacy](#privacy).
 
 > Use it only for videos you have the right to download. DRM-protected streams (Netflix, Disney+, …) and YouTube are not supported.
@@ -121,7 +122,8 @@ Click the toolbar icon, then the gear (or open the extension's *Details → Exte
 | Detection | Smallest file to list | Direct files below this size (clicks, notification sounds) are ignored. |
 | Detection | Toolbar badge | The arrow when a video is found and the progress while downloading. |
 | Detection | Notifications | A message when a download finishes or fails. |
-| About | Version, update status, *Check now* | Shows whether automatic updates are on, and looks at GitHub when you press the button. |
+| About | Version, update status, *Check now* | Shows whether automatic updates are on. The button looks at GitHub right away. |
+| About | Check for new versions automatically | Once an hour (on by default). A newer version, or one that has just been installed, puts a red dot on the settings button and a line at the top of this page. |
 | About | Reset all settings | Back to the defaults. |
 
 Settings are stored in your browser profile and are not sent anywhere.
@@ -196,7 +198,7 @@ The updater only ever writes files with the extensions `.js .json .html .css .pn
 ## Privacy
 
 - Video Yakala has no server, no account, no analytics and no ads.
-- The extension talks only to the sites the videos come from (to read their qualities and previews, and to download them) and, when you press **Check now** in the settings, to `raw.githubusercontent.com`.
+- The extension talks only to the sites the videos come from (to read their qualities and previews, and to download them) and, to look for new versions, to `raw.githubusercontent.com` (once an hour; you can switch that off in the settings).
 - The updater (if you turn it on) talks only to `api.github.com` and `raw.githubusercontent.com`.
 - To work on every site the extension asks for permission to read web requests on all pages. It uses that only to notice video addresses in your own browser tab; the list lives in memory and disappears when you close the tab.
 - Your settings stay in your browser profile.
