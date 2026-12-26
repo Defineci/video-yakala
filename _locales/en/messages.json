@@ -315,7 +315,7 @@
     "message": "Check for updates"
   },
   "opt_updatesHint": {
-    "message": "Looks at GitHub only when you press the button."
+    "message": "Look right now instead of waiting."
   },
   "opt_check": {
     "message": "Check now"
@@ -335,6 +335,18 @@
   "opt_checkFailed": {
     "message": "Could not reach GitHub. Try again later."
   },
+  "opt_autoCheck": {
+    "message": "Check for new versions automatically"
+  },
+  "opt_autoCheckHint": {
+    "message": "Looks at GitHub once an hour. A red dot on the settings button shows when there is something new."
+  },
+  "opt_updated": {
+    "message": "Updated to version {version}."
+  },
+  "opt_whatsNew": {
+    "message": "What's new"
+  },
   "opt_github": {
     "message": "Project page"
   },
@@ -345,7 +357,7 @@
     "message": "Report a problem"
   },
   "opt_privacy": {
-    "message": "Everything runs on your computer. The extension talks only to the websites whose videos you save and, when you press the button above, to GitHub. Nothing is collected."
+    "message": "Everything runs on your computer. The extension talks only to the websites whose videos you save and, to look for new versions, to GitHub (you can turn that off above). Nothing is collected."
   },
   "opt_legal": {
     "message": "Use it only for videos you have the right to download. DRM-protected streams and YouTube are not supported."

@@ -315,7 +315,7 @@
     "message": "Nach Updates suchen"
   },
   "opt_updatesHint": {
-    "message": "Fragt GitHub nur ab, wenn du die Schaltfläche drückst."
+    "message": "Sofort nachsehen, ohne zu warten."
   },
   "opt_check": {
     "message": "Jetzt prüfen"
@@ -335,6 +335,18 @@
   "opt_checkFailed": {
     "message": "GitHub ist nicht erreichbar. Versuche es später erneut."
   },
+  "opt_autoCheck": {
+    "message": "Automatisch nach neuen Versionen suchen"
+  },
+  "opt_autoCheckHint": {
+    "message": "Fragt GitHub einmal pro Stunde ab. Ein roter Punkt an der Einstellungsschaltfläche zeigt an, wenn es etwas Neues gibt."
+  },
+  "opt_updated": {
+    "message": "Auf Version {version} aktualisiert."
+  },
+  "opt_whatsNew": {
+    "message": "Was ist neu"
+  },
   "opt_github": {
     "message": "Projektseite"
   },
@@ -345,7 +357,7 @@
     "message": "Problem melden"
   },
   "opt_privacy": {
-    "message": "Alles läuft auf deinem Computer. Die Erweiterung spricht nur mit den Websites, deren Videos du speicherst, und, wenn du oben die Schaltfläche drückst, mit GitHub. Es werden keine Daten gesammelt."
+    "message": "Alles läuft auf deinem Computer. Die Erweiterung spricht nur mit den Websites, deren Videos du speicherst, und mit GitHub, um nach neuen Versionen zu suchen (oben abschaltbar). Es werden keine Daten gesammelt."
   },
   "opt_legal": {
     "message": "Verwende sie nur für Videos, die du herunterladen darfst. DRM-geschützte Streams und YouTube werden nicht unterstützt."

@@ -18,6 +18,12 @@
     <span id="saved" class="saved" role="status" aria-live="polite" data-i18n="opt_saved"></span>
   </header>
 
+  <div id="banner" class="banner" role="status" hidden>
+    <span class="reddot" aria-hidden="true"></span>
+    <p id="bannerText"></p>
+    <a id="bannerLink" href="#" target="_blank" rel="noopener"></a>
+  </div>
+
   <section class="panel">
     <h2 data-i18n="opt_general"></h2>
     <div class="setting">
@@ -124,6 +130,10 @@
     <div class="setting">
       <div class="label"><strong data-i18n="opt_updates"></strong><p class="hint" id="updateState" data-i18n="opt_updatesHint"></p></div>
       <button id="check" data-i18n="opt_check"></button>
+    </div>
+    <div class="setting">
+      <div class="label"><label for="updateCheck" data-i18n="opt_autoCheck"></label><p class="hint" data-i18n="opt_autoCheckHint"></p></div>
+      <label class="switch"><input type="checkbox" id="updateCheck" data-setting="updateCheck"><span class="track"></span></label>
     </div>
     <div class="setting links">
       <a id="repo" href="#" target="_blank" rel="noopener" data-i18n="opt_github"></a>

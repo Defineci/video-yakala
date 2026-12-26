@@ -2,6 +2,7 @@ import { extFromUrl, isYouTube, fail } from './lib/util.js';
 import { applyHeaders } from './lib/net.js';
 import { DEFAULTS, getSettings, onSettings } from './lib/settings.js';
 import { loadI18n, t } from './lib/i18n.js';
+import { autoCheck, noteInstalled } from './lib/update.js';
 
 const FILE_EXT = ['mp4', 'webm', 'mkv', 'mov', 'm4v', 'flv', 'ogv', 'mp3', 'm4a', 'ogg', 'opus', 'aac', 'wav'];
 const MAX_ITEMS = 80;
@@ -367,6 +368,11 @@ async function checkForUpdate() {
 }
 
 chrome.alarms.get('update-check').then((alarm) => { if (!alarm) chrome.alarms.create('update-check', { periodInMinutes: 1 }); });
-chrome.alarms.onAlarm.addListener((alarm) => { if (alarm.name === 'update-check') checkForUpdate(); });
+chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name !== 'update-check') return;
+  checkForUpdate(); // new files on disk?
+  autoCheck();      // a newer version on GitHub? (at most once an hour)
+});
+chrome.runtime.onInstalled.addListener(noteInstalled);
 chrome.runtime.onStartup.addListener(checkForUpdate);
 checkForUpdate();

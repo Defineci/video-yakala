@@ -1,7 +1,8 @@
 import { DEFAULTS, getSettings, setSettings, resetSettings, onSettings, applyTheme, folderName } from './lib/settings.js';
 import { loadI18n, applyI18n, watchLanguage, t } from './lib/i18n.js';
 import { fileName } from './lib/util.js';
-import { REPO_URL, RELEASES_URL, ISSUES_URL, RAW_MANIFEST_URL } from './lib/const.js';
+import { REPO_URL, RELEASES_URL, ISSUES_URL } from './lib/const.js';
+import { autoCheck, checkLatest, markSeen, newer, onUpdateState, updateState } from './lib/update.js';
 
 let cfg = await getSettings();
 await loadI18n();
@@ -51,7 +52,7 @@ for (const input of fields) {
 }
 
 onSettings((now) => { cfg = now; applyTheme(now.theme); show(now); });
-watchLanguage(() => { applyI18n(); document.title = `Video Yakala · ${t('opt_title')}`; describeUpdater(); });
+watchLanguage(() => { applyI18n(); document.title = `Video Yakala · ${t('opt_title')}`; describeUpdater(); showBanner(); });
 
 $('reset').onclick = async () => {
   if (!confirm(t('opt_resetConfirm'))) return;
@@ -82,22 +83,38 @@ async function describeUpdater() {
 }
 await describeUpdater();
 
-const newer = (a, b) => {
-  const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
-  for (let i = 0; i < Math.max(x.length, y.length); i++) {
-    if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+// The line at the top with the red dot: a newer version exists, or one has arrived since the last visit.
+let justInstalled = '';
+async function showBanner() {
+  const { available, installed } = await updateState();
+  if (installed) {
+    justInstalled = installed; // stays on screen for this visit; the dot on the gear goes away
+    await markSeen();
   }
-  return false;
-};
+  $('banner').hidden = !(available || justInstalled);
+  const link = $('bannerLink');
+  if (available) {
+    $('bannerText').textContent = t(updaterOn ? 'opt_newAuto' : 'opt_newManual', { version: available });
+    link.textContent = t('opt_download');
+    link.href = RELEASES_URL;
+    link.hidden = updaterOn;
+  } else if (justInstalled) {
+    $('bannerText').textContent = t('opt_updated', { version: justInstalled });
+    link.textContent = t('opt_whatsNew');
+    link.href = `${REPO_URL}/commits/main`;
+    link.hidden = false;
+  }
+}
+onUpdateState(showBanner);
+await showBanner();
+autoCheck(10 * 60e3);
 
 $('check').onclick = async () => {
   const state = $('updateState');
   state.removeAttribute('data-i18n');
   state.textContent = t('opt_checking');
   try {
-    const res = await fetch(RAW_MANIFEST_URL, { cache: 'no-store' });
-    if (!res.ok) throw new Error(String(res.status));
-    const latest = (await res.json()).version;
+    const latest = await checkLatest();
     state.textContent = newer(latest, version)
       ? t(updaterOn ? 'opt_newAuto' : 'opt_newManual', { version: latest })
       : t('opt_upToDate');
