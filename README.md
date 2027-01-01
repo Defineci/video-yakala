@@ -98,6 +98,12 @@ Chrome (and some other browsers) may show a *"Disable developer mode extensions"
 5. The card shows progress, speed and time left. **Pause** stops the download without losing it; **Resume** continues from the same byte. **Cancel** throws it away. You can close the popup, the download keeps running.
 6. When it is done you get a notification. Click it (or **Show in folder**) to see the file in its folder.
 
+| A video was found | Downloading |
+|---|---|
+| ![Popup with a found video](.github/screenshots/found.png) | ![Popup showing download progress](.github/screenshots/downloading.png) |
+
+<sub>Screenshots show sample data.</sub>
+
 **Live streams** show a *Live* tag and a **Record** button; press **Stop** to finish and save what was recorded.
 
 The two small links at the bottom of a card copy the stream address, or a ready-made [`yt-dlp`](https://github.com/yt-dlp/yt-dlp) command, if you prefer a command-line tool.
@@ -107,6 +113,8 @@ The two small links at the bottom of a card copy the stream address, or a ready-
 ## Settings
 
 Click the toolbar icon, then the gear (or open the extension's *Details → Extension options*).
+
+<img src=".github/screenshots/settings.png" width="600" alt="Settings page">
 
 | Section | Setting | What it does |
 |---|---|---|
